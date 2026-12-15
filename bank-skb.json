@@ -1,0 +1,842 @@
+[
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Polisi Kehutanan",
+  "soal": "Undang-undang pokok kehutanan Indonesia adalah ...",
+  "opsi": {
+   "A": "UU 41/1999",
+   "B": "UU 5/1960",
+   "C": "UU 32/2009",
+   "D": "UU 18/2013 saja",
+   "E": "UU 23/2014"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Polisi Kehutanan",
+  "soal": "UU tentang Pencegahan dan Pemberantasan Perusakan Hutan adalah ...",
+  "opsi": {
+   "A": "UU 41/1999",
+   "B": "UU 18/2013",
+   "C": "UU 5/1990",
+   "D": "UU 32/2024",
+   "E": "UU 20/2023"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Polisi Kehutanan",
+  "soal": "Tugas utama Polisi Kehutanan adalah ...",
+  "opsi": {
+   "A": "Menanam pohon",
+   "B": "Perlindungan dan pengamanan hutan",
+   "C": "Menjual hasil hutan",
+   "D": "Mengelola wisata saja",
+   "E": "Menerbitkan izin tambang"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Manggala Agni",
+  "soal": "Manggala Agni bertugas terutama dalam ...",
+  "opsi": {
+   "A": "Pengendalian kebakaran hutan dan lahan",
+   "B": "Penangkaran satwa",
+   "C": "Penyuluhan pertanian",
+   "D": "Pengawasan perikanan",
+   "E": "Pengelolaan tambang"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Manggala Agni",
+  "soal": "Segitiga api terdiri atas bahan bakar, oksigen, dan ...",
+  "opsi": {
+   "A": "Air",
+   "B": "Panas",
+   "C": "Angin",
+   "D": "Tanah",
+   "E": "Asap"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Manggala Agni",
+  "soal": "Tindakan awal saat menemukan titik api kecil adalah ...",
+  "opsi": {
+   "A": "Membiarkan",
+   "B": "Melaporkan dan memadamkan bila aman",
+   "C": "Memotret lalu pulang",
+   "D": "Menunggu hujan",
+   "E": "Membakar sekeliling tanpa kendali"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Pengendali Ekosistem Hutan",
+  "soal": "Keanekaragaman hayati mencakup keragaman ...",
+  "opsi": {
+   "A": "Gen, spesies, ekosistem",
+   "B": "Iklim saja",
+   "C": "Tanah saja",
+   "D": "Air saja",
+   "E": "Batuan"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Pengendali Ekosistem Hutan",
+  "soal": "DAS adalah singkatan dari ...",
+  "opsi": {
+   "A": "Daerah Aliran Sungai",
+   "B": "Dana Alokasi Satwa",
+   "C": "Daerah Administrasi Sektoral",
+   "D": "Dinas Air Sungai",
+   "E": "Data Alam Sekitar"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Pengendali Ekosistem Hutan",
+  "soal": "Indikator ekosistem hutan sehat antara lain ...",
+  "opsi": {
+   "A": "Erosi tinggi",
+   "B": "Tutupan vegetasi baik",
+   "C": "Kebakaran sering",
+   "D": "Spesies invasif dominan",
+   "E": "Sungai kering"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Penyuluh Kehutanan",
+  "soal": "Penyuluhan kehutanan bertujuan ...",
+  "opsi": {
+   "A": "Memaksa masyarakat",
+   "B": "Memberdayakan masyarakat sekitar hutan",
+   "C": "Menjual kayu",
+   "D": "Mengusir warga",
+   "E": "Menutup akses informasi"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Penyuluh Kehutanan",
+  "soal": "Media penyuluhan yang baik harus ...",
+  "opsi": {
+   "A": "Sulit dipahami",
+   "B": "Sesuai sasaran dan bahasa setempat",
+   "C": "Hanya tertulis",
+   "D": "Tanpa gambar",
+   "E": "Satu arah selalu"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kehutanan",
+  "formasi": "Penyuluh Kehutanan",
+  "soal": "Kelompok tani hutan dibina agar ...",
+  "opsi": {
+   "A": "Bergantung bantuan",
+   "B": "Mandiri dan lestari",
+   "C": "Membuka lahan liar",
+   "D": "Menjual hutan",
+   "E": "Berhenti bertani"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Imigrasi dan Pemasyarakatan",
+  "formasi": "Pengaman Pemasyarakatan",
+  "soal": "Pembinaan narapidana bertujuan mendukung ...",
+  "opsi": {
+   "A": "Hukuman tambahan",
+   "B": "Reintegrasi sosial",
+   "C": "Isolasi permanen",
+   "D": "Balas dendam",
+   "E": "Pengasingan"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Imigrasi dan Pemasyarakatan",
+  "formasi": "Pengaman Pemasyarakatan",
+  "soal": "Petugas wajib menghormati ...",
+  "opsi": {
+   "A": "Hak asasi tahanan",
+   "B": "Perintah lisan siapa pun",
+   "C": "Hadiah dari tahanan",
+   "D": "Permintaan keluarga tanpa prosedur",
+   "E": "Media sosial"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Imigrasi dan Pemasyarakatan",
+  "formasi": "Pengaman Pemasyarakatan",
+  "soal": "Keamanan lapas dijaga dengan ...",
+  "opsi": {
+   "A": "Patroli dan pengawasan berlapis",
+   "B": "Membiarkan pintu terbuka",
+   "C": "Tanpa pencatatan",
+   "D": "Mengandalkan tahanan",
+   "E": "Menutup CCTV"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Imigrasi dan Pemasyarakatan",
+  "formasi": "Pemeriksa Keimigrasian",
+  "soal": "Dokumen perjalanan resmi WNI ke luar negeri adalah ...",
+  "opsi": {
+   "A": "KTP",
+   "B": "Paspor",
+   "C": "SIM",
+   "D": "Kartu keluarga",
+   "E": "Akta lahir"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Imigrasi dan Pemasyarakatan",
+  "formasi": "Pemeriksa Keimigrasian",
+  "soal": "Visa adalah ...",
+  "opsi": {
+   "A": "Izin masuk negara tujuan",
+   "B": "Paspor baru",
+   "C": "Tiket pesawat",
+   "D": "Asuransi",
+   "E": "KTP internasional"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Imigrasi dan Pemasyarakatan",
+  "formasi": "Pemeriksa Keimigrasian",
+  "soal": "Pengawasan orang asing bertujuan ...",
+  "opsi": {
+   "A": "Menghambat wisata",
+   "B": "Menjaga keamanan dan ketertiban",
+   "C": "Memungut pajak",
+   "D": "Menutup perbatasan",
+   "E": "Mengganti paspor"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Hukum",
+  "formasi": "Pemeriksa Paten",
+  "soal": "Syarat invensi dapat diberi paten antara lain ...",
+  "opsi": {
+   "A": "Baru, mengandung langkah inventif, dapat diterapkan industri",
+   "B": "Sudah terkenal",
+   "C": "Murah dibuat",
+   "D": "Berasal luar negeri",
+   "E": "Tanpa deskripsi"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Hukum",
+  "formasi": "Pemeriksa Paten",
+  "soal": "Paten melindungi ...",
+  "opsi": {
+   "A": "Merek dagang",
+   "B": "Invensi di bidang teknologi",
+   "C": "Lagu",
+   "D": "Nama perusahaan",
+   "E": "Logo saja"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Hukum",
+  "formasi": "Pemeriksa Paten",
+  "soal": "Jangka waktu perlindungan paten umumnya ...",
+  "opsi": {
+   "A": "5 tahun",
+   "B": "10 tahun",
+   "C": "20 tahun",
+   "D": "Seumur hidup",
+   "E": "1 tahun"
+  },
+  "kunci": "C",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Hukum",
+  "formasi": "Pranata Komputer",
+  "soal": "Perintah SQL mengambil data adalah ...",
+  "opsi": {
+   "A": "INSERT",
+   "B": "UPDATE",
+   "C": "SELECT",
+   "D": "DELETE",
+   "E": "GRANT"
+  },
+  "kunci": "C",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Hukum",
+  "formasi": "Pranata Komputer",
+  "soal": "HTTPS melindungi data dengan ...",
+  "opsi": {
+   "A": "Kompresi",
+   "B": "Enkripsi TLS",
+   "C": "Cache",
+   "D": "Defragmentasi",
+   "E": "Format disk"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Hukum",
+  "formasi": "Pranata Komputer",
+  "soal": "Backup incremental menyimpan ...",
+  "opsi": {
+   "A": "Semua data selalu",
+   "B": "Perubahan sejak backup terakhir",
+   "C": "Hanya file gambar",
+   "D": "Tidak ada data",
+   "E": "Data terhapus"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Keuangan",
+  "formasi": "Petugas Bea dan Cukai",
+  "soal": "UU Kepabeanan yang berlaku adalah perubahan UU 10/1995 melalui ...",
+  "opsi": {
+   "A": "UU 17/2006",
+   "B": "UU 39/2007",
+   "C": "UU 17/2003",
+   "D": "UU 1/2004",
+   "E": "UU 12/2011"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Keuangan",
+  "formasi": "Petugas Bea dan Cukai",
+  "soal": "Fungsi DJBC melindungi masyarakat dari barang berbahaya disebut ...",
+  "opsi": {
+   "A": "Trade Facilitator",
+   "B": "Community Protector",
+   "C": "Revenue Collector",
+   "D": "Industrial Assistance",
+   "E": "Border Seller"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Keuangan",
+  "formasi": "Petugas Bea dan Cukai",
+  "soal": "Cukai diatur dalam ...",
+  "opsi": {
+   "A": "UU 39/2007",
+   "B": "UU 17/2006",
+   "C": "UU 41/1999",
+   "D": "UU 5/1990",
+   "E": "UU 20/2023"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Keuangan",
+  "formasi": "Pranata Keuangan APBN",
+  "soal": "Kekuasaan pengelolaan keuangan negara dipegang ...",
+  "opsi": {
+   "A": "Menteri Keuangan",
+   "B": "Presiden",
+   "C": "DPR",
+   "D": "BPK",
+   "E": "Gubernur BI"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Keuangan",
+  "formasi": "Pranata Keuangan APBN",
+  "soal": "Pejabat yang melakukan tindakan pengeluaran anggaran adalah ...",
+  "opsi": {
+   "A": "Bendahara",
+   "B": "PPK",
+   "C": "PPSPM",
+   "D": "KPA saja",
+   "E": "Auditor"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Keuangan",
+  "formasi": "Pranata Keuangan APBN",
+  "soal": "DIPA adalah ...",
+  "opsi": {
+   "A": "Dokumen pelaksanaan anggaran",
+   "B": "Laporan audit",
+   "C": "Surat perintah bayar",
+   "D": "Kwitansi",
+   "E": "Neraca"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kesehatan",
+  "formasi": "Perawat",
+  "soal": "Tanda vital meliputi ...",
+  "opsi": {
+   "A": "Suhu, nadi, napas, tekanan darah",
+   "B": "Berat saja",
+   "C": "Tinggi saja",
+   "D": "Golongan darah",
+   "E": "Warna kulit"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kesehatan",
+  "formasi": "Perawat",
+  "soal": "Cuci tangan bertujuan mencegah ...",
+  "opsi": {
+   "A": "Infeksi",
+   "B": "Kelelahan",
+   "C": "Lapar",
+   "D": "Pusing",
+   "E": "Alergi makanan"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kesehatan",
+  "formasi": "Perawat",
+  "soal": "Tekanan darah normal dewasa sekitar ...",
+  "opsi": {
+   "A": "80/50",
+   "B": "120/80",
+   "C": "160/100",
+   "D": "200/120",
+   "E": "90/140"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kesehatan",
+  "formasi": "Apoteker",
+  "soal": "Obat generik mengandung ...",
+  "opsi": {
+   "A": "Zat aktif sama dengan paten",
+   "B": "Tanpa zat aktif",
+   "C": "Hanya vitamin",
+   "D": "Air saja",
+   "E": "Bahan terlarang"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kesehatan",
+  "formasi": "Apoteker",
+  "soal": "Resep dokter diperlukan untuk obat ...",
+  "opsi": {
+   "A": "Bebas",
+   "B": "Keras",
+   "C": "Vitamin bebas",
+   "D": "Obat luar bebas",
+   "E": "Suplemen"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kesehatan",
+  "formasi": "Apoteker",
+  "soal": "Penyimpanan vaksin umumnya memerlukan ...",
+  "opsi": {
+   "A": "Suhu ruang panas",
+   "B": "Rantai dingin",
+   "C": "Sinar matahari langsung",
+   "D": "Freezer -80 semua",
+   "E": "Tanpa label"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Badan Pusat Statistik",
+  "formasi": "Statistisi",
+  "soal": "Sensus penduduk dilakukan setiap ...",
+  "opsi": {
+   "A": "1 tahun",
+   "B": "5 tahun",
+   "C": "10 tahun",
+   "D": "20 tahun",
+   "E": "3 tahun"
+  },
+  "kunci": "C",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Badan Pusat Statistik",
+  "formasi": "Statistisi",
+  "soal": "Median adalah ...",
+  "opsi": {
+   "A": "Rata-rata",
+   "B": "Nilai tengah",
+   "C": "Nilai terbanyak",
+   "D": "Selisih terbesar",
+   "E": "Jumlah"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Badan Pusat Statistik",
+  "formasi": "Statistisi",
+  "soal": "Sampel yang baik harus ...",
+  "opsi": {
+   "A": "Mewakili populasi",
+   "B": "Hanya kerabat",
+   "C": "Sebesar populasi selalu",
+   "D": "Dipilih yang mudah saja tanpa acak",
+   "E": "Satu orang"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kejaksaan RI",
+  "formasi": "Jaksa",
+  "soal": "Jaksa bertugas terutama dalam ...",
+  "opsi": {
+   "A": "Penuntutan perkara pidana",
+   "B": "Mengadili perkara",
+   "C": "Membuat undang-undang",
+   "D": "Mengelola penjara",
+   "E": "Menerbitkan paspor"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kejaksaan RI",
+  "formasi": "Jaksa",
+  "soal": "Asas praduga tak bersalah berarti ...",
+  "opsi": {
+   "A": "Terdakwa dianggap bersalah",
+   "B": "Terdakwa dianggap tidak bersalah sebelum putusan tetap",
+   "C": "Hakim bebas menghukum",
+   "D": "Saksi tidak perlu",
+   "E": "Bukti tidak penting"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kejaksaan RI",
+  "formasi": "Jaksa",
+  "soal": "SPDP adalah ...",
+  "opsi": {
+   "A": "Surat Pemberitahuan Dimulainya Penyidikan",
+   "B": "Surat perintah dakwaan",
+   "C": "Putusan pengadilan",
+   "D": "Berita acara sidang",
+   "E": "Surat kuasa"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Mahkamah Agung",
+  "formasi": "Analis Perkara Peradilan",
+  "soal": "Perkara perdata umumnya bermula dari ...",
+  "opsi": {
+   "A": "Dakwaan jaksa",
+   "B": "Gugatan penggugat",
+   "C": "Laporan polisi saja",
+   "D": "Keputusan presiden",
+   "E": "Peraturan daerah"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Mahkamah Agung",
+  "formasi": "Analis Perkara Peradilan",
+  "soal": "Banding diajukan ke ...",
+  "opsi": {
+   "A": "Pengadilan tinggi",
+   "B": "Mahkamah Konstitusi",
+   "C": "Kejaksaan",
+   "D": "Kepolisian",
+   "E": "DPR"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Mahkamah Agung",
+  "formasi": "Analis Perkara Peradilan",
+  "soal": "Putusan berkekuatan hukum tetap disebut ...",
+  "opsi": {
+   "A": "Inkracht",
+   "B": "Interlokutori",
+   "C": "Verstek saja",
+   "D": "Sela",
+   "E": "Provokatif"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor",
+  "soal": "Audit bertujuan memberi ...",
+  "opsi": {
+   "A": "Keyakinan atas laporan dan pengendalian",
+   "B": "Hukuman langsung",
+   "C": "Izin usaha",
+   "D": "Kredit bank",
+   "E": "Sertifikat tanah"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor",
+  "soal": "Independensi auditor berarti ...",
+  "opsi": {
+   "A": "Berpihak manajemen",
+   "B": "Bebas dari pengaruh pihak diaudit",
+   "C": "Mengikuti perintah auditan",
+   "D": "Menyembunyikan temuan",
+   "E": "Tanpa standar"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor",
+  "soal": "Bukti audit harus ...",
+  "opsi": {
+   "A": "Cukup dan tepat",
+   "B": "Sebanyak mungkin tanpa relevansi",
+   "C": "Hanya lisan",
+   "D": "Rahasia dari laporan",
+   "E": "Dari media sosial"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Pertanian",
+  "formasi": "Penyuluh Pertanian",
+  "soal": "Pupuk yang mengandung nitrogen adalah ...",
+  "opsi": {
+   "A": "Urea",
+   "B": "SP-36",
+   "C": "KCl",
+   "D": "Dolomit",
+   "E": "Kapur"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Pertanian",
+  "formasi": "Penyuluh Pertanian",
+  "soal": "Rotasi tanaman bermanfaat untuk ...",
+  "opsi": {
+   "A": "Menguras tanah",
+   "B": "Memutus siklus hama dan menjaga kesuburan",
+   "C": "Menambah gulma",
+   "D": "Mengeringkan lahan",
+   "E": "Mengurangi hasil"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Pertanian",
+  "formasi": "Penyuluh Pertanian",
+  "soal": "Irigasi tetes unggul dalam ...",
+  "opsi": {
+   "A": "Boros air",
+   "B": "Hemat air",
+   "C": "Membanjiri lahan",
+   "D": "Tanpa perawatan",
+   "E": "Hanya untuk padi"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kelautan dan Perikanan",
+  "formasi": "Penyuluh Perikanan",
+  "soal": "Budidaya ikan memerlukan pemantauan ...",
+  "opsi": {
+   "A": "Kualitas air",
+   "B": "Warna kolam saja",
+   "C": "Harga pasar saja",
+   "D": "Cuaca luar negeri",
+   "E": "Jumlah pekerja"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kelautan dan Perikanan",
+  "formasi": "Penyuluh Perikanan",
+  "soal": "pH air tawar ideal budidaya umumnya ...",
+  "opsi": {
+   "A": "2-3",
+   "B": "6,5-8,5",
+   "C": "10-12",
+   "D": "0-1",
+   "E": "13-14"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Kelautan dan Perikanan",
+  "formasi": "Penyuluh Perikanan",
+  "soal": "Pakan ikan harus sesuai ...",
+  "opsi": {
+   "A": "Ukuran dan kebutuhan ikan",
+   "B": "Selera peternak",
+   "C": "Warna kemasan",
+   "D": "Harga termahal",
+   "E": "Asal tersedia"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Pendidikan Dasar dan Menengah",
+  "formasi": "Guru",
+  "soal": "Pembelajaran berpusat pada ...",
+  "opsi": {
+   "A": "Guru saja",
+   "B": "Peserta didik",
+   "C": "Buku paket",
+   "D": "Ujian saja",
+   "E": "Kepala sekolah"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Pendidikan Dasar dan Menengah",
+  "formasi": "Guru",
+  "soal": "Asesmen formatif dilakukan untuk ...",
+  "opsi": {
+   "A": "Menentukan kelulusan akhir saja",
+   "B": "Memantau dan memperbaiki proses belajar",
+   "C": "Menghukum siswa",
+   "D": "Mengurutkan sekolah",
+   "E": "Mengganti rapor"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Pendidikan Dasar dan Menengah",
+  "formasi": "Guru",
+  "soal": "Profil Pelajar Pancasila mencakup ...",
+  "opsi": {
+   "A": "Beriman, berkebinekaan global, gotong royong",
+   "B": "Hanya nilai ujian",
+   "C": "Hanya olahraga",
+   "D": "Hanya bahasa asing",
+   "E": "Hanya teknologi"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Agama",
+  "formasi": "Penyuluh Agama",
+  "soal": "Moderasi beragama menekankan ...",
+  "opsi": {
+   "A": "Ekstremisme",
+   "B": "Toleransi dan keseimbangan",
+   "C": "Pemaksaan keyakinan",
+   "D": "Penolakan budaya",
+   "E": "Isolasi"
+  },
+  "kunci": "B",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Agama",
+  "formasi": "Penyuluh Agama",
+  "soal": "Penyuluh agama bertugas ...",
+  "opsi": {
+   "A": "Membimbing dan memberi penyuluhan keagamaan",
+   "B": "Mengadili perkara",
+   "C": "Menangkap pelanggar",
+   "D": "Mengelola haji saja",
+   "E": "Menerbitkan KTP"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "Kementerian Agama",
+  "formasi": "Penyuluh Agama",
+  "soal": "Kerukunan umat beragama dijaga dengan ...",
+  "opsi": {
+   "A": "Dialog dan saling menghormati",
+   "B": "Provokasi",
+   "C": "Diskriminasi",
+   "D": "Pemaksaan",
+   "E": "Pengabaian"
+  },
+  "kunci": "A",
+  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ }
+]
