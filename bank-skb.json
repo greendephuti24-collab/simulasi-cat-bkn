@@ -1,47 +1,5 @@
 [
  {
-  "kementerian": "BPKP",
-  "formasi": "Auditor",
-  "soal": "Audit bertujuan memberi ...",
-  "opsi": {
-   "A": "Keyakinan atas laporan dan pengendalian",
-   "B": "Hukuman langsung",
-   "C": "Izin usaha",
-   "D": "Kredit bank",
-   "E": "Sertifikat tanah"
-  },
-  "kunci": "A",
-  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
- },
- {
-  "kementerian": "BPKP",
-  "formasi": "Auditor",
-  "soal": "Independensi auditor berarti ...",
-  "opsi": {
-   "A": "Berpihak manajemen",
-   "B": "Bebas dari pengaruh pihak diaudit",
-   "C": "Mengikuti perintah auditan",
-   "D": "Menyembunyikan temuan",
-   "E": "Tanpa standar"
-  },
-  "kunci": "B",
-  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
- },
- {
-  "kementerian": "BPKP",
-  "formasi": "Auditor",
-  "soal": "Bukti audit harus ...",
-  "opsi": {
-   "A": "Cukup dan tepat",
-   "B": "Sebanyak mungkin tanpa relevansi",
-   "C": "Hanya lisan",
-   "D": "Rahasia dari laporan",
-   "E": "Dari media sosial"
-  },
-  "kunci": "A",
-  "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
- },
- {
   "kementerian": "Badan Pusat Statistik",
   "formasi": "Statistisi",
   "soal": "Sensus penduduk dilakukan setiap ...",
@@ -2014,5 +1972,551 @@
   },
   "kunci": "A",
   "sumber": "Soal orisinal mengikuti materi pokok jabatan dari pengumuman/kisi-kisi instansi; rujukan: jadiasn.id, komunitasbelajar.id, belajarbro.id, kartasn.com, tirtayasa.id"
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Akuntansi)",
+  "soal": "Dalam audit laporan keuangan, asersi kelengkapan berkaitan dengan ...",
+  "opsi": {
+   "A": "Seluruh transaksi yang seharusnya dicatat telah dicatat",
+   "B": "Aset dimiliki entitas",
+   "C": "Nilai tercatat dapat direalisasikan",
+   "D": "Penyajian sesuai standar",
+   "E": "Transaksi terjadi pada periode berjalan"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Akuntansi)",
+  "soal": "Saldo kas menurut buku Rp10.000.000, cek beredar Rp1.500.000, setoran dalam perjalanan Rp500.000. Saldo kas yang benar adalah ...",
+  "opsi": {
+   "A": "Rp8.000.000",
+   "B": "Rp9.000.000",
+   "C": "Rp10.000.000",
+   "D": "Rp11.000.000",
+   "E": "Rp12.000.000"
+  },
+  "kunci": "B",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Akuntansi)",
+  "soal": "Temuan audit yang material sebaiknya didukung bukti yang ...",
+  "opsi": {
+   "A": "Cukup dan tepat",
+   "B": "Hanya keterangan lisan",
+   "C": "Sebanyak mungkin tanpa relevansi",
+   "D": "Dari pihak berkepentingan saja",
+   "E": "Tidak perlu didokumentasikan"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Manajemen)",
+  "soal": "Audit kinerja terutama menilai aspek ...",
+  "opsi": {
+   "A": "Ekonomis, efisien, dan efektif",
+   "B": "Warna laporan",
+   "C": "Jumlah pegawai saja",
+   "D": "Lokasi kantor",
+   "E": "Usia pimpinan"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Manajemen)",
+  "soal": "Indikator kinerja yang baik harus ...",
+  "opsi": {
+   "A": "Spesifik dan terukur",
+   "B": "Ambigu",
+   "C": "Tidak terkait tujuan",
+   "D": "Selalu kualitatif",
+   "E": "Berubah tanpa dasar"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Manajemen)",
+  "soal": "Risiko pengendalian tinggi berarti auditor sebaiknya ...",
+  "opsi": {
+   "A": "Mengurangi pengujian substantif",
+   "B": "Menambah pengujian substantif",
+   "C": "Menghentikan audit",
+   "D": "Mengabaikan bukti",
+   "E": "Mengandalkan penuh pengendalian"
+  },
+  "kunci": "B",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Teknologi Informasi)",
+  "soal": "Audit sistem informasi menilai antara lain ...",
+  "opsi": {
+   "A": "Pengendalian akses dan keamanan data",
+   "B": "Warna antarmuka saja",
+   "C": "Jumlah kursi ruang server",
+   "D": "Merek komputer",
+   "E": "Jadwal piket"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Teknologi Informasi)",
+  "soal": "Prinsip least privilege berarti pengguna diberi hak akses ...",
+  "opsi": {
+   "A": "Seluas-luasnya",
+   "B": "Sesuai kebutuhan tugasnya saja",
+   "C": "Administrator untuk semua",
+   "D": "Tanpa kata sandi",
+   "E": "Bersama satu akun"
+  },
+  "kunci": "B",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Teknologi Informasi)",
+  "soal": "Jejak audit (audit trail) berfungsi untuk ...",
+  "opsi": {
+   "A": "Menghapus riwayat",
+   "B": "Menelusuri siapa melakukan apa dan kapan",
+   "C": "Mempercepat internet",
+   "D": "Mengganti cadangan data",
+   "E": "Menambah kapasitas disk"
+  },
+  "kunci": "B",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Teknik Sipil)",
+  "soal": "Dalam audit konstruksi, volume pekerjaan terpasang diverifikasi dengan ...",
+  "opsi": {
+   "A": "Pengukuran lapangan dan gambar kerja",
+   "B": "Perkiraan tanpa data",
+   "C": "Keterangan lisan saja",
+   "D": "Foto lama",
+   "E": "Harga pasar umum"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Teknik Sipil)",
+  "soal": "RAB adalah singkatan dari ...",
+  "opsi": {
+   "A": "Rencana Anggaran Biaya",
+   "B": "Rincian Aset Bangunan",
+   "C": "Rekap Absensi Buruh",
+   "D": "Rencana Alat Berat",
+   "E": "Ruang Arsip Berkas"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Auditor Ahli Pertama (Rumpun Teknik Sipil)",
+  "soal": "Pekerjaan tambah/kurang (addendum) harus didukung ...",
+  "opsi": {
+   "A": "Persetujuan dan dokumen perubahan kontrak",
+   "B": "Keputusan sepihak pelaksana",
+   "C": "Tanpa perhitungan",
+   "D": "Catatan informal",
+   "E": "Foto saja"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Arsiparis Ahli Pertama",
+  "soal": "Jadwal Retensi Arsip (JRA) digunakan untuk menentukan ...",
+  "opsi": {
+   "A": "Masa simpan dan nasib akhir arsip",
+   "B": "Warna map arsip",
+   "C": "Jumlah rak",
+   "D": "Nama ruangan",
+   "E": "Jadwal piket"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Arsiparis Ahli Pertama",
+  "soal": "Arsip vital adalah arsip yang ...",
+  "opsi": {
+   "A": "Tidak penting",
+   "B": "Keberadaannya menentukan kelangsungan organisasi",
+   "C": "Boleh dimusnahkan kapan saja",
+   "D": "Hanya arsip foto",
+   "E": "Arsip duplikat"
+  },
+  "kunci": "B",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Arsiparis Ahli Pertama",
+  "soal": "Penyusutan arsip dilakukan melalui ...",
+  "opsi": {
+   "A": "Pemindahan, penyerahan, dan pemusnahan sesuai ketentuan",
+   "B": "Membakar semua arsip lama",
+   "C": "Menjual arsip",
+   "D": "Menyimpan selamanya semua",
+   "E": "Membuang tanpa berita acara"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Pranata Hubungan Masyarakat Ahli Pertama",
+  "soal": "Fungsi utama kehumasan pemerintah adalah ...",
+  "opsi": {
+   "A": "Membangun komunikasi dua arah dengan publik",
+   "B": "Menyembunyikan informasi",
+   "C": "Mengatur anggaran",
+   "D": "Mengadili perkara",
+   "E": "Mengelola aset"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Pranata Hubungan Masyarakat Ahli Pertama",
+  "soal": "Siaran pers yang baik memuat unsur ...",
+  "opsi": {
+   "A": "5W+1H",
+   "B": "Opini pribadi penulis",
+   "C": "Rumor",
+   "D": "Iklan produk",
+   "E": "Data rahasia"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Pranata Hubungan Masyarakat Ahli Pertama",
+  "soal": "Saat krisis, komunikasi publik sebaiknya ...",
+  "opsi": {
+   "A": "Cepat, akurat, dan konsisten",
+   "B": "Diam selamanya",
+   "C": "Saling menyalahkan",
+   "D": "Mengarang data",
+   "E": "Menunggu rumor reda tanpa klarifikasi"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Analis Anggaran Ahli Pertama",
+  "soal": "APBN disusun berdasarkan ...",
+  "opsi": {
+   "A": "Rencana kerja pemerintah dan prioritas pembangunan",
+   "B": "Keinginan pribadi",
+   "C": "Harga saham",
+   "D": "Cuaca",
+   "E": "Jumlah penduduk saja"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Analis Anggaran Ahli Pertama",
+  "soal": "Defisit anggaran terjadi bila ...",
+  "opsi": {
+   "A": "Belanja lebih besar dari pendapatan",
+   "B": "Pendapatan lebih besar dari belanja",
+   "C": "Tidak ada belanja",
+   "D": "Pajak naik",
+   "E": "Utang lunas"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Analis Anggaran Ahli Pertama",
+  "soal": "Analisis anggaran menilai antara lain ...",
+  "opsi": {
+   "A": "Kesesuaian alokasi dengan prioritas dan kinerja",
+   "B": "Warna dokumen",
+   "C": "Jumlah halaman",
+   "D": "Nama penyusun",
+   "E": "Jenis kertas"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Statistisi Ahli Pertama",
+  "soal": "Rata-rata dari data 2, 4, 6, 8 adalah ...",
+  "opsi": {
+   "A": "4",
+   "B": "5",
+   "C": "6",
+   "D": "10",
+   "E": "20"
+  },
+  "kunci": "B",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Statistisi Ahli Pertama",
+  "soal": "Median adalah ...",
+  "opsi": {
+   "A": "Nilai tengah data terurut",
+   "B": "Nilai terbanyak",
+   "C": "Selisih terbesar",
+   "D": "Jumlah seluruh data",
+   "E": "Nilai terkecil"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Statistisi Ahli Pertama",
+  "soal": "Sampel yang representatif diperoleh dengan ...",
+  "opsi": {
+   "A": "Pemilihan acak yang sesuai kaidah",
+   "B": "Memilih yang mudah saja selalu",
+   "C": "Data karangan",
+   "D": "Satu responden",
+   "E": "Tanpa kerangka sampel"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Analis Hukum Ahli Pertama",
+  "soal": "Hierarki peraturan perundang-undangan tertinggi di Indonesia adalah ...",
+  "opsi": {
+   "A": "UUD 1945",
+   "B": "Peraturan Pemerintah",
+   "C": "Peraturan Menteri",
+   "D": "Perda",
+   "E": "Keputusan Kepala Dinas"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Analis Hukum Ahli Pertama",
+  "soal": "Analisis hukum atas rancangan kebijakan menilai ...",
+  "opsi": {
+   "A": "Kesesuaian dengan peraturan yang lebih tinggi",
+   "B": "Warna kop surat",
+   "C": "Jumlah tanda tangan",
+   "D": "Jadwal rapat",
+   "E": "Anggaran perjalanan"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Analis Hukum Ahli Pertama",
+  "soal": "Asas lex superior derogat legi inferiori berarti ...",
+  "opsi": {
+   "A": "Peraturan lebih tinggi mengesampingkan yang lebih rendah",
+   "B": "Peraturan baru selalu kalah",
+   "C": "Semua peraturan sama",
+   "D": "Perda di atas undang-undang",
+   "E": "Tidak ada hierarki"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Penelaah Teknis Kebijakan",
+  "soal": "Penelaahan teknis kebijakan bertujuan ...",
+  "opsi": {
+   "A": "Memberi masukan berbasis data untuk keputusan",
+   "B": "Menghambat program",
+   "C": "Mengganti pimpinan",
+   "D": "Mengatur absensi",
+   "E": "Mengelola gudang"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Penelaah Teknis Kebijakan",
+  "soal": "Kebijakan yang baik didukung ...",
+  "opsi": {
+   "A": "Data dan analisis yang valid",
+   "B": "Asumsi tanpa bukti",
+   "C": "Opini tunggal",
+   "D": "Rumor",
+   "E": "Kebiasaan lama saja"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Penelaah Teknis Kebijakan",
+  "soal": "Evaluasi kebijakan menilai ...",
+  "opsi": {
+   "A": "Hasil dan dampak terhadap tujuan",
+   "B": "Jumlah rapat",
+   "C": "Warna laporan",
+   "D": "Nama pejabat",
+   "E": "Lokasi kantor"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Pengolah Data dan Informasi",
+  "soal": "Validasi data bertujuan memastikan data ...",
+  "opsi": {
+   "A": "Akurat dan sesuai format",
+   "B": "Sebanyak mungkin",
+   "C": "Rahasia semua",
+   "D": "Tidak berubah selamanya",
+   "E": "Hanya angka"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Pengolah Data dan Informasi",
+  "soal": "Dalam spreadsheet, fungsi SUM digunakan untuk ...",
+  "opsi": {
+   "A": "Menjumlahkan nilai",
+   "B": "Mengurutkan teks",
+   "C": "Menghapus baris",
+   "D": "Membuat grafik saja",
+   "E": "Mencetak"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Pengolah Data dan Informasi",
+  "soal": "Data ganda (duplikat) sebaiknya ...",
+  "opsi": {
+   "A": "Dibersihkan agar analisis akurat",
+   "B": "Dibiarkan selalu",
+   "C": "Ditambah",
+   "D": "Disembunyikan",
+   "E": "Diubah acak"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Penata Keprotokolan",
+  "soal": "Keprotokolan mengatur antara lain ...",
+  "opsi": {
+   "A": "Tata tempat, tata upacara, dan tata penghormatan",
+   "B": "Anggaran negara",
+   "C": "Audit keuangan",
+   "D": "Perizinan usaha",
+   "E": "Kurikulum sekolah"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Penata Keprotokolan",
+  "soal": "Dalam acara resmi, urutan tempat duduk ditentukan berdasarkan ...",
+  "opsi": {
+   "A": "Kedudukan dan jabatan",
+   "B": "Usia termuda",
+   "C": "Siapa datang terakhir",
+   "D": "Pilihan bebas",
+   "E": "Undian"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Penata Keprotokolan",
+  "soal": "MC dalam acara kenegaraan sebaiknya menggunakan bahasa yang ...",
+  "opsi": {
+   "A": "Baku dan santun",
+   "B": "Gaul",
+   "C": "Campur bahasa daerah tanpa perlu",
+   "D": "Singkat tanpa salam",
+   "E": "Penuh candaan"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Konselor Sumber Daya Manusia",
+  "soal": "Konseling SDM bertujuan membantu pegawai ...",
+  "opsi": {
+   "A": "Mengatasi masalah dan mengembangkan potensi",
+   "B": "Menghindari semua tugas",
+   "C": "Mendapat hukuman",
+   "D": "Pindah tanpa prosedur",
+   "E": "Mengatur gaji sendiri"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Konselor Sumber Daya Manusia",
+  "soal": "Prinsip penting konseling adalah ...",
+  "opsi": {
+   "A": "Kerahasiaan",
+   "B": "Menyebar cerita klien",
+   "C": "Menghakimi",
+   "D": "Memaksa keputusan",
+   "E": "Mengabaikan perasaan"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
+ },
+ {
+  "kementerian": "BPKP",
+  "formasi": "Konselor Sumber Daya Manusia",
+  "soal": "Asesmen kompetensi digunakan untuk ...",
+  "opsi": {
+   "A": "Memetakan kemampuan dan kebutuhan pengembangan",
+   "B": "Menentukan warna seragam",
+   "C": "Menghitung cuti",
+   "D": "Mengatur parkir",
+   "E": "Memilih vendor"
+  },
+  "kunci": "A",
+  "sumber": "Soal latihan orisinal mengikuti tugas jabatan formasi CPNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026, SSCASN BKN); bukan soal resmi."
  }
 ]
