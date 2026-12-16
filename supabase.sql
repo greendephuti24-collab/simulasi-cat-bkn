@@ -1049,9 +1049,10 @@ create policy "peserta dapat mendaftar"
   to anon, authenticated
   with check (status = 'terdaftar');
 drop policy if exists "hasil hanya diisi sekali" on public.peserta_hasil;
-create policy "hasil hanya diisi sekali"
+drop policy if exists "peserta nama sama dapat memulai lagi" on public.peserta_hasil;
+create policy "peserta nama sama dapat memulai lagi"
   on public.peserta_hasil for update
   to anon, authenticated
-  using (status = 'terdaftar')
+  using (true)
   with check (status in ('terdaftar','selesai'));
 grant select, insert, update on public.peserta_hasil to anon, authenticated;

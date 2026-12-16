@@ -12,7 +12,7 @@ Di layar masuk, nomor peserta wajib 1 sampai 10 dan peserta memilih instansi lal
 
 ## Peserta terdaftar dan hasil tes
 
-Nomor peserta 1 sampai 10 didaftarkan ke tabel `peserta_hasil` di Supabase saat mulai ujian. Nomor yang sudah berstatus `selesai` tidak bisa dipakai peserta lain (login ditolak dan infografis hasil pendaftar itu ditampilkan). Hasil tes (skor TWK/TIU/TKP, total SKD, SKB, lulus/tidak ambang batas) tersimpan per pendaftar dan bisa dilihat dari daftar "Hasil peserta terdaftar" di halaman masuk, lengkap infografis grafik skor dengan garis ambang batas.
+Nomor peserta 1 sampai 10 didaftarkan ke tabel `peserta_hasil` di Supabase saat mulai ujian. Nomor yang sudah berstatus `selesai` tidak bisa dipakai peserta lain dengan nama berbeda (login ditolak dan infografis hasil pendaftar itu ditampilkan), tetapi peserta dengan nama yang sama bisa memulai lagi tes dengan nomor yang sama; hasil terbaru menggantikan hasil lama. Hasil tes (skor TWK/TIU/TKP, total SKD, SKB, lulus/tidak ambang batas) tersimpan per pendaftar dan bisa dilihat dari daftar "Hasil peserta terdaftar" di halaman masuk, lengkap infografis grafik skor dengan garis ambang batas.
 
 Agar aktif, jalankan isi `peserta-hasil.sql` sekali di Supabase Dashboard > SQL Editor (atau bagian akhir `supabase.sql`). Sebelum tabel itu dibuat, website memakai penyimpanan perangkat (localStorage) sebagai cadangan.
 

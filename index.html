@@ -262,22 +262,34 @@ async function ambilPeserta(nomor){
  modeLokal=true;
  return {sumber:'lokal',row:bacaLokal()[nomor]||null};
 }
+function payloadMulaiLagi(row,instansi,formasi){
+ const p={instansi:instansi,formasi:formasi};
+ if(row.status==='selesai'){ // nama sama boleh tes lagi: hasil lama diganti hasil terbaru
+  Object.assign(p,{status:'terdaftar',skor_twk:null,skor_tiu:null,skor_tkp:null,total_skd:null,
+   skor_skb:null,maks_skb:null,benar_skb:null,jml_skb:null,benar_twk:null,benar_tiu:null,
+   lulus_ambang:null,terdaftar_pada:new Date().toISOString(),selesai_pada:null});
+ }
+ return p;
+}
+async function simpanMulaiLagi(sumber,row,nomor,instansi,formasi){
+ const p=payloadMulaiLagi(row,instansi,formasi);
+ if(sumber==='db'){
+  try{
+   const r=await sb('peserta_hasil?nomor=eq.'+nomor,{method:'PATCH',body:JSON.stringify(p)});
+   if(r.ok&&Array.isArray(r.data)&&r.data.length&&r.data[0].formasi===formasi&&r.data[0].status==='terdaftar')return true;
+  }catch(e){}
+  return false;
+ }
+ const o=bacaLokal();o[nomor]=Object.assign({},row,p);tulisLokal(o);return true;
+}
 async function cekDanDaftar(nama,nomor,instansi,formasi){
  const {sumber,row}=await ambilPeserta(nomor);
- if(row&&row.status==='selesai')
-  return {boleh:false,hasil:row,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+row.nama+' dan telah menyelesaikan ujian, tidak bisa dipakai peserta lain.'};
  if(row&&!namaSama(row.nama,nama))
-  return {boleh:false,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+row.nama+'. Pakai nomor lain atau masuk dengan nama yang sama.'};
- if(row){ // peserta yang sama, belum selesai: boleh lanjut, pilihan instansi/formasi terbaru wajib tersimpan
-  if(row.instansi!==instansi||row.formasi!==formasi){
-   if(sumber==='db'){
-    try{
-     const r=await sb('peserta_hasil?nomor=eq.'+nomor,{method:'PATCH',body:JSON.stringify({instansi:instansi,formasi:formasi})});
-     if(r.ok&&Array.isArray(r.data)&&r.data.length&&r.data[0].formasi===formasi)return {boleh:true};
-    }catch(e){}
+  return {boleh:false,hasil:row.status==='selesai'?row:null,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+row.nama+'. Pakai nomor lain atau masuk dengan nama yang sama.'};
+ if(row){ // nama sama: boleh lanjut sebelum selesai, dan boleh memulai lagi setelah selesai
+  if(row.status==='selesai'||row.instansi!==instansi||row.formasi!==formasi){
+   if(!await simpanMulaiLagi(sumber,row,nomor,instansi,formasi))
     return {boleh:false,pesan:'Pilihan formasi jabatan belum berhasil tersimpan. Coba lagi.'};
-   }
-   const o=bacaLokal();o[nomor]=Object.assign({},row,{instansi:instansi,formasi:formasi});tulisLokal(o);
   }
   return {boleh:true};
  }
@@ -288,13 +300,10 @@ async function cekDanDaftar(nama,nomor,instansi,formasi){
    if(r.ok)return {boleh:true};
    if(r.status===409){ // balapan pendaftaran: cek ulang
     const ulang=await ambilPeserta(nomor);
-    if(ulang.row&&ulang.row.status==='selesai')
-     return {boleh:false,hasil:ulang.row,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+ulang.row.nama+' dan telah menyelesaikan ujian, tidak bisa dipakai peserta lain.'};
     if(ulang.row&&!namaSama(ulang.row.nama,nama))
-     return {boleh:false,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+ulang.row.nama+'.'};
-    if(ulang.row&&(ulang.row.instansi!==instansi||ulang.row.formasi!==formasi)){
-     const p=await sb('peserta_hasil?nomor=eq.'+nomor,{method:'PATCH',body:JSON.stringify({instansi:instansi,formasi:formasi})});
-     if(!(p.ok&&Array.isArray(p.data)&&p.data.length&&p.data[0].formasi===formasi))
+     return {boleh:false,hasil:ulang.row.status==='selesai'?ulang.row:null,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+ulang.row.nama+'. Pakai nomor lain atau masuk dengan nama yang sama.'};
+    if(ulang.row&&(ulang.row.status==='selesai'||ulang.row.instansi!==instansi||ulang.row.formasi!==formasi)){
+     if(!await simpanMulaiLagi('db',ulang.row,nomor,instansi,formasi))
       return {boleh:false,pesan:'Pilihan formasi jabatan belum berhasil tersimpan. Coba lagi.'};
     }
     return {boleh:true};
