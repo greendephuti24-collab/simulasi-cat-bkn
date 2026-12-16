@@ -203,7 +203,19 @@ async function cekDanDaftar(nama,nomor,instansi,formasi){
   return {boleh:false,hasil:row,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+row.nama+' dan telah menyelesaikan ujian, tidak bisa dipakai peserta lain.'};
  if(row&&!namaSama(row.nama,nama))
   return {boleh:false,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+row.nama+'. Pakai nomor lain atau masuk dengan nama yang sama.'};
- if(row)return {boleh:true}; // peserta yang sama, belum selesai: boleh lanjut
+ if(row){ // peserta yang sama, belum selesai: boleh lanjut, pilihan instansi/formasi terbaru wajib tersimpan
+  if(row.instansi!==instansi||row.formasi!==formasi){
+   if(sumber==='db'){
+    try{
+     const r=await sb('peserta_hasil?nomor=eq.'+nomor,{method:'PATCH',body:JSON.stringify({instansi:instansi,formasi:formasi})});
+     if(r.ok&&Array.isArray(r.data)&&r.data.length&&r.data[0].formasi===formasi)return {boleh:true};
+    }catch(e){}
+    return {boleh:false,pesan:'Pilihan formasi jabatan belum berhasil tersimpan. Coba lagi.'};
+   }
+   const o=bacaLokal();o[nomor]=Object.assign({},row,{instansi:instansi,formasi:formasi});tulisLokal(o);
+  }
+  return {boleh:true};
+ }
  const baru={nomor:nomor,nama:nama,instansi:instansi,formasi:formasi,status:'terdaftar'};
  if(sumber==='db'){
   try{
@@ -215,6 +227,11 @@ async function cekDanDaftar(nama,nomor,instansi,formasi){
      return {boleh:false,hasil:ulang.row,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+ulang.row.nama+' dan telah menyelesaikan ujian, tidak bisa dipakai peserta lain.'};
     if(ulang.row&&!namaSama(ulang.row.nama,nama))
      return {boleh:false,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+ulang.row.nama+'.'};
+    if(ulang.row&&(ulang.row.instansi!==instansi||ulang.row.formasi!==formasi)){
+     const p=await sb('peserta_hasil?nomor=eq.'+nomor,{method:'PATCH',body:JSON.stringify({instansi:instansi,formasi:formasi})});
+     if(!(p.ok&&Array.isArray(p.data)&&p.data.length&&p.data[0].formasi===formasi))
+      return {boleh:false,pesan:'Pilihan formasi jabatan belum berhasil tersimpan. Coba lagi.'};
+    }
     return {boleh:true};
    }
   }catch(e){}
