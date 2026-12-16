@@ -264,10 +264,15 @@ async function ambilPeserta(nomor){
 }
 function payloadMulaiLagi(row,instansi,formasi){
  const p={instansi:instansi,formasi:formasi};
- if(row.status==='selesai'){ // nama sama boleh tes lagi: hasil lama diganti hasil terbaru
+ if(row.status==='selesai'){ // nama sama boleh tes lagi: satu baris pendaftar, hasil lama masuk riwayat
+  const riwayat=Array.isArray(row.riwayat)?row.riwayat.slice():[];
+  riwayat.push({terdaftar_pada:row.terdaftar_pada||null,selesai_pada:row.selesai_pada||null,
+   instansi:row.instansi,formasi:row.formasi,skor_twk:row.skor_twk,skor_tiu:row.skor_tiu,
+   skor_tkp:row.skor_tkp,total_skd:row.total_skd,skor_skb:row.skor_skb,maks_skb:row.maks_skb,
+   benar_skb:row.benar_skb,jml_skb:row.jml_skb,lulus_ambang:row.lulus_ambang});
   Object.assign(p,{status:'terdaftar',skor_twk:null,skor_tiu:null,skor_tkp:null,total_skd:null,
    skor_skb:null,maks_skb:null,benar_skb:null,jml_skb:null,benar_twk:null,benar_tiu:null,
-   lulus_ambang:null,terdaftar_pada:new Date().toISOString(),selesai_pada:null});
+   lulus_ambang:null,terdaftar_pada:new Date().toISOString(),selesai_pada:null,riwayat:riwayat});
  }
  return p;
 }
@@ -275,7 +280,11 @@ async function simpanMulaiLagi(sumber,row,nomor,instansi,formasi){
  const p=payloadMulaiLagi(row,instansi,formasi);
  if(sumber==='db'){
   try{
-   const r=await sb('peserta_hasil?nomor=eq.'+nomor,{method:'PATCH',body:JSON.stringify(p)});
+   let r=await sb('peserta_hasil?nomor=eq.'+nomor,{method:'PATCH',body:JSON.stringify(p)});
+   if(!(r.ok&&Array.isArray(r.data)&&r.data.length)&&'riwayat' in p){
+    const p2=Object.assign({},p);delete p2.riwayat;
+    r=await sb('peserta_hasil?nomor=eq.'+nomor,{method:'PATCH',body:JSON.stringify(p2)});
+   }
    if(r.ok&&Array.isArray(r.data)&&r.data.length&&r.data[0].formasi===formasi&&r.data[0].status==='terdaftar')return true;
   }catch(e){}
   return false;

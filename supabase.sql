@@ -1035,7 +1035,8 @@ create table if not exists public.peserta_hasil (
   benar_tiu int,
   lulus_ambang boolean,
   terdaftar_pada timestamptz not null default now(),
-  selesai_pada timestamptz
+  selesai_pada timestamptz,
+  riwayat jsonb not null default '[]'::jsonb
 );
 alter table public.peserta_hasil enable row level security;
 drop policy if exists "hasil peserta dapat dibaca publik" on public.peserta_hasil;
@@ -1056,3 +1057,7 @@ create policy "peserta nama sama dapat memulai lagi"
   using (true)
   with check (status in ('terdaftar','selesai'));
 grant select, insert, update on public.peserta_hasil to anon, authenticated;
+
+-- Bila tabel sudah ada dari versi sebelumnya, tambahkan kolom riwayat:
+alter table public.peserta_hasil
+  add column if not exists riwayat jsonb not null default '[]'::jsonb;
