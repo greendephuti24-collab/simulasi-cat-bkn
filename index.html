@@ -54,6 +54,24 @@ button{cursor:pointer;border:0;border-radius:6px;padding:11px 18px;font-size:15p
 .opsi{transition:all .18s ease}.opsi:hover{transform:translateX(4px);background:#eaf6ec}
 button{transition:all .18s ease}button:active{transform:scale(.97)}
 .grid button{transition:all .15s ease}.grid button:hover{transform:scale(1.08)}
+.infojudul{text-align:left;color:#14532d;margin:20px 0 4px;font-size:16px}
+.barisgrafik{text-align:left;margin:12px 0}
+.barisgrafik .ket{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:5px}
+.barisgrafik .ket b{color:#14532d}
+.lintasan{position:relative;height:20px;background:#e2efe4;border-radius:10px;overflow:hidden}
+.isian{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#2e7d4f,#43a866);transition:width 1s ease}
+.isian.gagal{background:linear-gradient(90deg,#c0392b,#e67e22)}
+.garisambang{position:absolute;top:0;bottom:0;width:3px;background:#f5b301;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.lencana{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;vertical-align:1px}
+.lencana.lulus{background:#dff0e2;color:#14532d}.lencana.tidak{background:#fdecea;color:#a93226}.lencana.netral{background:#eef3ef;color:#555}
+#daftarhasil{max-width:640px;margin:0 auto 34px;text-align:left}
+#daftarhasil h3{color:#14532d;margin:4px 0 10px}
+.barisdaftar{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #e2efe4;font-size:14px;flex-wrap:wrap}
+.barisdaftar .no{width:34px;height:34px;border-radius:50%;background:#1e6b3a;color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;flex:none}
+.barisdaftar .isi{flex:1;min-width:150px}
+.barisdaftar button{background:#e2efe4;color:#14532d;padding:8px 14px;font-size:13px}
+#lihatHasil{display:none;max-width:640px;margin:0 auto 34px;text-align:center}
+.statusdb{font-size:13px;font-weight:bold;margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="logo">CAT</div><div><h1>SIMULASI CAT BKN</h1><p>Latihan Seleksi Kompetensi Dasar (SKD) CPNS</p></div></header>
@@ -67,8 +85,17 @@ button{transition:all .18s ease}button:active{transform:scale(.97)}
 <label class="labelpilih" for="formasi">Formasi jabatan</label>
 <select id="formasi" disabled><option value="">-- Pilih instansi dulu --</option></select>
 <p class="error" id="errormasuk"></p>
-<button class="btn" onclick="mulai()">MULAI SIMULASI</button>
-<p class="note">SKD 110 soal &middot; 100 menit, lalu SKB sesuai formasi terpilih<br>TWK 30 soal &middot; TIU 35 soal &middot; TKP 45 soal<br>Nomor peserta hanya 1 sampai 10.<br><br>Website latihan mandiri, bukan situs resmi BKN. Soal contoh umum, bukan soal resmi seleksi.<br><br>Dikembangkan oleh <b>HG</b></p>
+<button class="btn" id="btnmulai" onclick="mulai()">MULAI SIMULASI</button>
+<p class="note">SKD 110 soal &middot; 100 menit, lalu SKB sesuai formasi terpilih<br>TWK 30 soal &middot; TIU 35 soal &middot; TKP 45 soal<br>Nomor peserta hanya 1 sampai 10. Nomor yang sudah terdaftar dan menyelesaikan ujian tidak bisa dipakai peserta lain.<br><br>Website latihan mandiri, bukan situs resmi BKN. Soal contoh umum, bukan soal resmi seleksi.<br><br>Dikembangkan oleh <b>HG</b></p>
+</section>
+<section id="daftarhasil" class="card">
+<h3>Hasil peserta terdaftar</h3>
+<div id="isidaftar"><p class="note">Memuat daftar peserta dari database&hellip;</p></div>
+</section>
+<section id="lihatHasil" class="card">
+<h2 id="lihatjudul">Hasil Tes</h2><p id="lihatnama"></p>
+<div id="infografislihat"></div>
+<button class="btn" onclick="document.getElementById('lihatHasil').style.display='none'">TUTUP</button>
 </section>
 <section id="ujian">
 <div class="topbar"><div class="peserta">Peserta: <b id="pnama"></b><br>No. Peserta: <span id="pnomor"></span><br>Formasi: <b id="pformasi"></b></div><div id="timer">100:00</div></div>
@@ -96,8 +123,11 @@ Terjawab bagian ini: <b id="terjawab">0</b> dari <span id="totalsoal">110</span>
 <div class="skor"><div>TWK<b id="sTWK"></b>maks 150</div><div>TIU<b id="sTIU"></b>maks 175</div><div>TKP<b id="sTKP"></b>maks 225</div></div>
 <p class="total">Nilai total SKD<br><b id="stotal"></b> / 550</p>
 <div class="skor" style="grid-template-columns:1fr"><div>SKB &middot; <span id="hformasi"></span><b id="sSKB"></b><span id="sSKBket"></span></div></div>
+<h3 class="infojudul">Infografis hasil tes</h3>
+<div id="infografis"></div>
 <p class="note" id="ambang"></p>
-<button class="btn" onclick="location.reload()">ULANGI SIMULASI</button>
+<p class="statusdb" id="statusdb"></p>
+<button class="btn" onclick="location.reload()">KEMBALI KE HALAMAN MASUK</button>
 </section>
 </main>
 <script>
@@ -147,6 +177,117 @@ function isiPilihanFormasi(){
 isiPilihanInstansi();
 muatSemua();
 
+// ===== Peserta terdaftar & hasil tes (Supabase tabel peserta_hasil) =====
+let pesertaAktif=null,modeLokal=false,daftarPeserta=[];
+const AMBANG={TWK:65,TIU:80,TKP:166},MAKS={TWK:150,TIU:175,TKP:225};
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function namaSama(a,b){return String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase()}
+async function sb(path,opsi){
+ const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,Object.assign({headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json',Prefer:'return=representation'}},opsi||{}));
+ let data=null;try{data=await r.json()}catch(e){}
+ return {ok:r.ok,status:r.status,data:data};
+}
+function bacaLokal(){try{return JSON.parse(localStorage.getItem('catbkn_peserta')||'{}')}catch(e){return{}}}
+function tulisLokal(o){try{localStorage.setItem('catbkn_peserta',JSON.stringify(o))}catch(e){}}
+async function ambilPeserta(nomor){
+ try{
+  const r=await sb('peserta_hasil?nomor=eq.'+nomor+'&select=*');
+  if(r.ok&&Array.isArray(r.data))return {sumber:'db',row:r.data[0]||null};
+ }catch(e){}
+ modeLokal=true;
+ return {sumber:'lokal',row:bacaLokal()[nomor]||null};
+}
+async function cekDanDaftar(nama,nomor,instansi,formasi){
+ const {sumber,row}=await ambilPeserta(nomor);
+ if(row&&row.status==='selesai')
+  return {boleh:false,hasil:row,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+row.nama+' dan telah menyelesaikan ujian, tidak bisa dipakai peserta lain.'};
+ if(row&&!namaSama(row.nama,nama))
+  return {boleh:false,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+row.nama+'. Pakai nomor lain atau masuk dengan nama yang sama.'};
+ if(row)return {boleh:true}; // peserta yang sama, belum selesai: boleh lanjut
+ const baru={nomor:nomor,nama:nama,instansi:instansi,formasi:formasi,status:'terdaftar'};
+ if(sumber==='db'){
+  try{
+   const r=await sb('peserta_hasil',{method:'POST',body:JSON.stringify(baru)});
+   if(r.ok)return {boleh:true};
+   if(r.status===409){ // balapan pendaftaran: cek ulang
+    const ulang=await ambilPeserta(nomor);
+    if(ulang.row&&ulang.row.status==='selesai')
+     return {boleh:false,hasil:ulang.row,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+ulang.row.nama+' dan telah menyelesaikan ujian, tidak bisa dipakai peserta lain.'};
+    if(ulang.row&&!namaSama(ulang.row.nama,nama))
+     return {boleh:false,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+ulang.row.nama+'.'};
+    return {boleh:true};
+   }
+  }catch(e){}
+  modeLokal=true;
+ }
+ const o=bacaLokal();o[nomor]=baru;tulisLokal(o);
+ return {boleh:true};
+}
+async function simpanHasil(data){
+ if(!modeLokal){
+  try{
+   const r=await sb('peserta_hasil?nomor=eq.'+data.nomor,{method:'PATCH',body:JSON.stringify(data)});
+   if(r.ok&&Array.isArray(r.data)&&r.data.length)return 'db';
+  }catch(e){}
+ }
+ const o=bacaLokal();o[data.nomor]=Object.assign({},o[data.nomor],data);tulisLokal(o);
+ return 'lokal';
+}
+function barisGrafik(label,skor,maks,ambang,ket){
+ const persen=maks?Math.min(100,Math.round(skor/maks*100)):0;
+ const lulus=ambang==null?null:skor>=ambang;
+ const lencana=ambang==null?'<span class="lencana netral">tanpa ambang</span>'
+  :(lulus?'<span class="lencana lulus">Lulus ambang '+ambang+'</span>':'<span class="lencana tidak">Belum lulus ambang '+ambang+'</span>');
+ const garis=ambang==null?'':'<div class="garisambang" style="left:'+Math.round(ambang/maks*100)+'%" title="Ambang batas '+ambang+'"></div>';
+ return '<div class="barisgrafik"><div class="ket"><span><b>'+label+'</b> '+lencana+'</span><span><b>'+skor+'</b> / '+maks+(ket?' &middot; '+ket:'')+'</span></div>'
+  +'<div class="lintasan"><div class="isian'+(lulus===false?' gagal':'')+'" data-lebar="'+persen+'"></div>'+garis+'</div></div>';
+}
+function gambarInfografis(el,d){
+ const total=d.total_skd!=null?d.total_skd:(d.skor_twk+d.skor_tiu+d.skor_tkp);
+ el.innerHTML=
+  barisGrafik('TWK',d.skor_twk,MAKS.TWK,AMBANG.TWK,d.benar_twk!=null?'benar '+d.benar_twk+' dari 30':'')
+ +barisGrafik('TIU',d.skor_tiu,MAKS.TIU,AMBANG.TIU,d.benar_tiu!=null?'benar '+d.benar_tiu+' dari 35':'')
+ +barisGrafik('TKP',d.skor_tkp,MAKS.TKP,AMBANG.TKP,'')
+ +barisGrafik('SKB',d.skor_skb,d.maks_skb||0,null,d.benar_skb!=null?'benar '+d.benar_skb+' dari '+(d.jml_skb||0)+' soal':'')
+ +'<p class="total">Nilai total SKD<br><b>'+total+'</b> / 550</p>'
+ +'<p>'+(d.lulus_ambang?'<span class="lencana lulus">LULUS semua ambang batas SKD</span>':'<span class="lencana tidak">BELUM lulus semua ambang batas SKD</span>')+'</p>'
+ +'<p class="note">Garis kuning = ambang batas TWK 65, TIU 80, TKP 166.</p>';
+ requestAnimationFrame(()=>{el.querySelectorAll('.isian').forEach(b=>b.style.width=b.dataset.lebar+'%')});
+}
+function lihatHasilPeserta(nomor){
+ const d=daftarPeserta.find(x=>x.nomor===nomor);
+ if(!d||d.status!=='selesai')return;
+ document.getElementById('lihatjudul').textContent='Hasil Tes Nomor '+d.nomor;
+ document.getElementById('lihatnama').innerHTML='<b>'+esc(d.nama)+'</b><br>'+esc(d.formasi)+' ('+esc(d.instansi)+')'
+  +(d.selesai_pada?'<br><span class="note">Selesai '+new Date(d.selesai_pada).toLocaleString('id-ID')+'</span>':'');
+ gambarInfografis(document.getElementById('infografislihat'),d);
+ const sec=document.getElementById('lihatHasil');sec.style.display='block';
+ sec.scrollIntoView({behavior:'smooth'});
+}
+async function muatDaftarHasil(){
+ const wadah=document.getElementById('isidaftar');
+ let rows=null;
+ try{
+  const r=await sb('peserta_hasil?select=*&order=nomor.asc');
+  if(r.ok&&Array.isArray(r.data))rows=r.data;
+ }catch(e){}
+ if(rows===null){modeLokal=true;rows=Object.values(bacaLokal()).sort((a,b)=>a.nomor-b.nomor);}
+ daftarPeserta=rows;
+ if(!rows.length){
+  wadah.innerHTML='<p class="note">Belum ada peserta terdaftar.'
+   +(modeLokal?' Database peserta belum siap (jalankan peserta-hasil.sql di SQL Editor Supabase), sementara data tersimpan di perangkat ini.':'')
+   +'</p>';return;
+ }
+ wadah.innerHTML=rows.map(d=>'<div class="barisdaftar"><div class="no">'+d.nomor+'</div><div class="isi"><b>'+esc(d.nama)+'</b><br>'
+  +esc(d.formasi)+' ('+esc(d.instansi)+')<br>'
+  +(d.status==='selesai'
+    ?'<span class="lencana '+(d.lulus_ambang?'lulus':'tidak')+'">Selesai &middot; SKD '+(d.total_skd!=null?d.total_skd:'-')+'/550'+(d.lulus_ambang?' &middot; lulus ambang':'')+'</span>'
+    :'<span class="lencana netral">Terdaftar, belum selesai</span>')
+  +'</div>'+(d.status==='selesai'?'<button onclick="lihatHasilPeserta('+d.nomor+')">Lihat infografis</button>':'')+'</div>').join('')
+  +(modeLokal?'<p class="note">Database peserta belum siap (jalankan peserta-hasil.sql di SQL Editor Supabase), sementara data tersimpan di perangkat ini.</p>':'');
+}
+muatDaftarHasil();
+
 let idx=0,jawaban={},ragu={},sisa=100*60,intv=null;
 function tolakMasuk(pesan,id){
  const e=document.getElementById('errormasuk');e.textContent=pesan;e.style.display='block';
@@ -164,6 +305,14 @@ async function mulai(){
  if(!instansi){tolakMasuk('Pilih instansi dulu.','instansi');return}
  const pilihan=document.getElementById('formasi').value;
  if(!pilihan){tolakMasuk('Pilih formasi jabatan dulu.','formasi');return}
+ const btn=document.getElementById('btnmulai');btn.disabled=true;btn.textContent='MEMERIKSA NOMOR PESERTA...';
+ const cek=await cekDanDaftar(n,nomor,instansi,pilihan);
+ btn.disabled=false;btn.textContent='MULAI SIMULASI';
+ if(!cek.boleh){
+  tolakMasuk(cek.pesan,'nomor');
+  if(cek.hasil){daftarPeserta=[cek.hasil];lihatHasilPeserta(cek.hasil.nomor);}
+  muatDaftarHasil();return}
+ pesertaAktif={nomor:nomor,nama:n,instansi:instansi,formasi:pilihan};
  await muatSemua();
  formasiTerpilih={kementerian:instansi,formasi:pilihan};
  const skb=BANK_SKB.filter(q=>q.kementerian===formasiTerpilih.kementerian&&q.formasi===formasiTerpilih.formasi)
@@ -173,7 +322,7 @@ async function mulai(){
  document.getElementById('pnama').textContent=n;
  document.getElementById('pnomor').textContent=nomor;
  document.getElementById('pformasi').textContent=formasiTerpilih.formasi+' ('+formasiTerpilih.kementerian+')';
- document.getElementById('login').style.display='none';
+ document.getElementById('login').style.display='none';document.getElementById('daftarhasil').style.display='none';document.getElementById('lihatHasil').style.display='none';
  document.getElementById('ujian').style.display='block';
  buatGrid();tampil();
  intv=setInterval(()=>{sisa--;const m=String(Math.floor(sisa/60)).padStart(2,'0'),s=String(sisa%60).padStart(2,'0');
@@ -203,7 +352,7 @@ function tampil(){const q=SOAL[idx];
 function geser(d){const awal=fase==='SKD'?0:jmlSKD,akhir=(fase==='SKD'?jmlSKD:SOAL.length)-1;
  idx=Math.min(akhir,Math.max(awal,idx+d));tampil()}
 function tandaiRagu(){ragu[idx]=!ragu[idx];geser(1)}
-function selesai(otomatis){
+async function selesai(otomatis){
  if(fase==='SKD'){
   const terjawabSKD=Object.keys(jawaban).filter(i=>i<jmlSKD).length;
   if(!otomatis&&!confirm('Selesai bagian SKD? Terjawab '+terjawabSKD+' dari '+jmlSKD+' soal. Lanjut ke bagian SKB formasi '+formasiTerpilih.formasi+' ('+jmlSKB+' soal), jawaban SKD tidak bisa diubah lagi.'))return;
@@ -216,11 +365,11 @@ function selesai(otomatis){
  const terjawabSKB=Object.keys(jawaban).filter(i=>i>=jmlSKD).length;
  if(!otomatis&&!confirm('Selesai ujian? Bagian SKB terjawab '+terjawabSKB+' dari '+jmlSKB+' soal.'))return;
  clearInterval(intv);
- let s={TWK:0,TIU:0,TKP:0},benarSKB=0;
+ let s={TWK:0,TIU:0,TKP:0},benar={TWK:0,TIU:0},benarSKB=0;
  SOAL.forEach((q,i)=>{const j=jawaban[i];if(!j)return;
   if(q.jenis==='SKB'){if(j===q.kunci)benarSKB++}
   else if(q.jenis==='TKP')s.TKP+=(q.bobot?q.bobot[j]:0);
-  else if(j===q.kunci)s[q.jenis]+=5});
+  else if(j===q.kunci){s[q.jenis]+=5;benar[q.jenis]++}});
  document.getElementById('ujian').style.display='none';
  document.getElementById('hasil').style.display='block';
  document.getElementById('hnama').textContent=document.getElementById('pnama').textContent;
@@ -229,7 +378,22 @@ function selesai(otomatis){
  document.getElementById('hformasi').textContent=formasiTerpilih.formasi+' ('+formasiTerpilih.kementerian+')';
  document.getElementById('sSKB').textContent=benarSKB*5;
  document.getElementById('sSKBket').textContent='maks '+(jmlSKB*5)+' \u00b7 benar '+benarSKB+' dari '+jmlSKB+' soal';
- const lulus=s.TWK>=65&&s.TIU>=80&&s.TKP>=166;
+ const lulus=s.TWK>=AMBANG.TWK&&s.TIU>=AMBANG.TIU&&s.TKP>=AMBANG.TKP;
+ const dataHasil={nomor:pesertaAktif?pesertaAktif.nomor:Number(document.getElementById('pnomor').textContent),
+  nama:pesertaAktif?pesertaAktif.nama:document.getElementById('pnama').textContent,
+  instansi:formasiTerpilih.kementerian,formasi:formasiTerpilih.formasi,status:'selesai',
+  skor_twk:s.TWK,skor_tiu:s.TIU,skor_tkp:s.TKP,total_skd:s.TWK+s.TIU+s.TKP,
+  skor_skb:benarSKB*5,maks_skb:jmlSKB*5,benar_skb:benarSKB,jml_skb:jmlSKB,
+  benar_twk:benar.TWK,benar_tiu:benar.TIU,lulus_ambang:lulus,
+  selesai_pada:new Date().toISOString()};
+ gambarInfografis(document.getElementById('infografis'),dataHasil);
+ const elStatus=document.getElementById('statusdb');
+ elStatus.textContent='Menyimpan hasil ke database...';
+ const tersimpan=await simpanHasil(dataHasil);
+ elStatus.textContent=tersimpan==='db'
+  ?'Hasil tersimpan di database untuk nomor peserta '+dataHasil.nomor+'. Nomor ini tidak bisa dipakai peserta lain.'
+  :'Hasil tersimpan di perangkat ini (database peserta belum siap, jalankan peserta-hasil.sql di SQL Editor Supabase). Nomor ini terkunci di perangkat ini.';
+ elStatus.style.color=tersimpan==='db'?'#14532d':'#a93226';
  document.getElementById('ambang').textContent='Ambang batas umum SKD: TWK 65, TIU 80, TKP 166. '+(lulus?'Semua ambang batas terlampaui. Kerja bagus!':'Belum semua ambang batas terlampaui, tetap semangat latihan.');
  window.scrollTo(0,0);
 }

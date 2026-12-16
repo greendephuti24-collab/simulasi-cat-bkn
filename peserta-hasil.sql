@@ -1,0 +1,43 @@
+-- Simulasi CAT BKN: tabel peserta terdaftar dan hasil tes
+-- Jalankan SEKALI di Supabase Dashboard > SQL Editor (project simulasi-cat-bkn).
+-- Nomor peserta 1-10 yang sudah berstatus 'selesai' tidak bisa dipakai lagi:
+-- kunci utama nomor mencegah pendaftaran ganda, dan policy update hanya
+-- mengizinkan mengubah baris yang masih 'terdaftar'.
+create table if not exists public.peserta_hasil (
+  nomor int primary key check (nomor between 1 and 10),
+  nama text not null,
+  instansi text not null,
+  formasi text not null,
+  status text not null default 'terdaftar' check (status in ('terdaftar','selesai')),
+  skor_twk int,
+  skor_tiu int,
+  skor_tkp int,
+  total_skd int,
+  skor_skb int,
+  maks_skb int,
+  benar_skb int,
+  jml_skb int,
+  benar_twk int,
+  benar_tiu int,
+  lulus_ambang boolean,
+  terdaftar_pada timestamptz not null default now(),
+  selesai_pada timestamptz
+);
+alter table public.peserta_hasil enable row level security;
+drop policy if exists "hasil peserta dapat dibaca publik" on public.peserta_hasil;
+create policy "hasil peserta dapat dibaca publik"
+  on public.peserta_hasil for select
+  to anon, authenticated
+  using (true);
+drop policy if exists "peserta dapat mendaftar" on public.peserta_hasil;
+create policy "peserta dapat mendaftar"
+  on public.peserta_hasil for insert
+  to anon, authenticated
+  with check (status = 'terdaftar');
+drop policy if exists "hasil hanya diisi sekali" on public.peserta_hasil;
+create policy "hasil hanya diisi sekali"
+  on public.peserta_hasil for update
+  to anon, authenticated
+  using (status = 'terdaftar')
+  with check (status in ('terdaftar','selesai'));
+grant select, insert, update on public.peserta_hasil to anon, authenticated;

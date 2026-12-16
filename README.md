@@ -9,3 +9,9 @@ Di layar masuk, nomor peserta wajib 1 sampai 10 dan peserta memilih instansi lal
 1. Buat project di Supabase, buka SQL Editor, jalankan seluruh isi `supabase.sql` (membuat tabel `soal`, policy baca publik untuk anon, dan mengisi 110 soal).
 2. Di `index.html`, isi `SUPABASE_URL` dan `SUPABASE_ANON_KEY` dari Project Settings > API (anon public key saja, jangan secret/service key).
 3. Website memuat soal dari tabel `soal`; bila Supabase belum diisi atau gagal diakses, website memakai soal cadangan lokal.
+
+## Peserta terdaftar dan hasil tes
+
+Nomor peserta 1 sampai 10 didaftarkan ke tabel `peserta_hasil` di Supabase saat mulai ujian. Nomor yang sudah berstatus `selesai` tidak bisa dipakai peserta lain (login ditolak dan infografis hasil pendaftar itu ditampilkan). Hasil tes (skor TWK/TIU/TKP, total SKD, SKB, lulus/tidak ambang batas) tersimpan per pendaftar dan bisa dilihat dari daftar "Hasil peserta terdaftar" di halaman masuk, lengkap infografis grafik skor dengan garis ambang batas.
+
+Agar aktif, jalankan isi `peserta-hasil.sql` sekali di Supabase Dashboard > SQL Editor (atau bagian akhir `supabase.sql`). Sebelum tabel itu dibuat, website memakai penyimpanan perangkat (localStorage) sebagai cadangan.
