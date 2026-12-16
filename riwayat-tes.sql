@@ -70,3 +70,10 @@ begin
     delete from public.peserta_hasil where nomor = r.nomor;
   end loop;
 end $$;
+
+-- ===== Lanjut tes dari posisi terakhir =====
+-- Peserta yang belum menyelesaikan dalam satu waktu, saat login kembali
+-- nama+nomor sama, tes dilanjutkan dari posisi terakhir (soal, jawaban,
+-- tanda ragu, fase SKD/SKB, sisa waktu), bukan dimulai dari awal.
+alter table public.peserta_hasil
+  add column if not exists progres jsonb;

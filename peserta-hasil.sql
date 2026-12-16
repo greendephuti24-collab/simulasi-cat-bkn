@@ -24,7 +24,8 @@ create table if not exists public.peserta_hasil (
   terdaftar_pada timestamptz not null default now(),
   selesai_pada timestamptz,
   riwayat jsonb not null default '[]'::jsonb,
-  percobaan int
+  percobaan int,
+  progres jsonb
 );
 alter table public.peserta_hasil enable row level security;
 drop policy if exists "hasil peserta dapat dibaca publik" on public.peserta_hasil;
@@ -115,3 +116,10 @@ begin
     delete from public.peserta_hasil where nomor = r.nomor;
   end loop;
 end $$;
+
+-- ===== Lanjut tes dari posisi terakhir =====
+-- Peserta yang belum menyelesaikan dalam satu waktu, saat login kembali
+-- nama+nomor sama, tes dilanjutkan dari posisi terakhir (soal, jawaban,
+-- tanda ragu, fase SKD/SKB, sisa waktu), bukan dimulai dari awal.
+alter table public.peserta_hasil
+  add column if not exists progres jsonb;

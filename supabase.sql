@@ -1128,3 +1128,7 @@ begin
     delete from public.peserta_hasil where nomor = r.nomor;
   end loop;
 end $$;
+
+-- Lanjut tes dari posisi terakhir (progres belum selesai):
+alter table public.peserta_hasil
+  add column if not exists progres jsonb;
