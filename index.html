@@ -145,7 +145,7 @@ html,body{overscroll-behavior-y:none;overscroll-behavior:none}
 <label class="labelpilih" for="nama">Nama Peserta</label>
 <input id="nama" placeholder="Nama peserta" autocomplete="name" oninput="cekNomorKetik()">
 <label class="labelpilih" for="nomor">Nomor Peserta</label>
-<input id="nomor" placeholder="Nomor peserta (1 sampai 10)" inputmode="numeric" type="number" min="1" max="10" step="1" oninput="cekNomorKetik()">
+<input id="nomor" placeholder="Nomor peserta (1 sampai 15)" inputmode="numeric" type="number" min="1" max="15" step="1" oninput="cekNomorKetik()">
 <div id="nomorterpakai" class="note" style="text-align:left"></div>
 <p class="error" id="errornomor"></p>
 <label class="labelpilih" for="instansi">Instansi</label>
@@ -154,7 +154,7 @@ html,body{overscroll-behavior-y:none;overscroll-behavior:none}
 <select id="formasi" disabled><option value="">-- Pilih instansi dulu --</option></select>
 <p class="error" id="errormasuk"></p>
 <button class="btn" id="btnmulai" onclick="mulai()">&#10132; Masuk &amp; Mulai Simulasi</button>
-<p class="note">SKD 110 soal &middot; 100 menit, lalu SKB 5 soal sesuai formasi. Nomor peserta 1 sampai 10, nama yang sama boleh tes lagi dengan nomor yang sama.<br>Website latihan mandiri, bukan situs resmi BKN. Dikembangkan oleh <b>HG</b></p>
+<p class="note">SKD 110 soal &middot; 100 menit, lalu SKB 5 soal sesuai formasi. Nomor peserta 1 sampai 15, nama yang sama boleh tes lagi dengan nomor yang sama.<br>Website latihan mandiri, bukan situs resmi BKN. Dikembangkan oleh <b>HG</b></p>
 </div>
 </section>
 <section id="menupeserta" class="card" style="display:none;max-width:760px;margin:26px auto">
@@ -711,14 +711,14 @@ async function muatDaftarHasil(){
 let nomorTerpakaiMap={};
 async function muatNomorTerpakai(){
  try{const r=await sb('peserta_hasil?select=nomor,nama&order=nomor.asc');
-  if(r.ok&&Array.isArray(r.data)){nomorTerpakaiMap={};r.data.forEach(x=>{if(x.nomor>=1&&x.nomor<=10)nomorTerpakaiMap[x.nomor]=x.nama});}
+  if(r.ok&&Array.isArray(r.data)){nomorTerpakaiMap={};r.data.forEach(x=>{if(x.nomor>=1&&x.nomor<=15)nomorTerpakaiMap[x.nomor]=x.nama});}
  }catch(e){}
  gambarNomorTerpakai();
 }
 function gambarNomorTerpakai(){
  const w=document.getElementById('nomorterpakai');if(!w)return;
  let h='<b>Nomor peserta:</b> ';
- for(let i=1;i<=10;i++){
+ for(let i=1;i<=15;i++){
   const pakai=nomorTerpakaiMap[i];
   h+='<span style="display:inline-block;margin:3px 2px;padding:4px 10px;border-radius:99px;font-weight:bold;'+(pakai?'background:#fdecea;color:#a93226;border:1px solid #e6b0aa':'background:#dff0e2;color:#14532d;border:1px solid #a9d6b5')+'">'+i+(pakai?' terpakai':' tersedia')+'</span>';
  }
@@ -728,8 +728,8 @@ function cekNomorKetik(){
  const v=Number(document.getElementById('nomor').value);
  const e=document.getElementById('errornomor');
  const nama=document.getElementById('nama').value.trim().toLowerCase();
- if(v>=1&&v<=10&&nomorTerpakaiMap[v]&&String(nomorTerpakaiMap[v]).trim().toLowerCase()!==nama){
-  const bebas=[];for(let i=1;i<=10;i++)if(!nomorTerpakaiMap[i])bebas.push(i);
+ if(v>=1&&v<=15&&nomorTerpakaiMap[v]&&String(nomorTerpakaiMap[v]).trim().toLowerCase()!==nama){
+  const bebas=[];for(let i=1;i<=15;i++)if(!nomorTerpakaiMap[i])bebas.push(i);
   e.textContent='Nomor '+v+' sudah terpakai oleh peserta lain. Gunakan nomor yang masih tersedia: '+(bebas.length?bebas.join(', '):'tidak ada, semua nomor terpakai')+'.';
   e.style.display='block';
  }else e.style.display='none';
@@ -748,8 +748,8 @@ async function mulai(){
  if(!n){tolakMasuk('Isi nama peserta dulu.','nama');return}
  const nomorTeks=document.getElementById('nomor').value.trim();
  const nomor=Number(nomorTeks);
- if(!/^\d+$/.test(nomorTeks)||nomor<1||nomor>10){
-  tolakMasuk('Nomor peserta harus 1 sampai 10. Di luar itu tidak bisa login.','nomor');return}
+ if(!/^\d+$/.test(nomorTeks)||nomor<1||nomor>15){
+  tolakMasuk('Nomor peserta harus 1 sampai 15. Di luar itu tidak bisa login.','nomor');return}
  const instansi=document.getElementById('instansi').value;
  if(!instansi){tolakMasuk('Pilih instansi dulu.','instansi');return}
  const pilihan=document.getElementById('formasi').value;
