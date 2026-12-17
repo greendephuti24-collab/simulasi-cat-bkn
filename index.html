@@ -93,7 +93,7 @@ button{transition:all .18s ease}button:active{transform:scale(.97)}
 <select id="formasi" disabled><option value="">-- Pilih instansi dulu --</option></select>
 <p class="error" id="errormasuk"></p>
 <button class="btn" id="btnmulai" onclick="mulai()">MULAI SIMULASI</button>
-<p class="note">SKD 110 soal &middot; 100 menit, lalu SKB 5 soal sesuai formasi terpilih<br>Soal diacak per peserta dan per sesi dari bank soal, tidak berulang dalam satu ujian.<br>TWK 30 soal &middot; TIU 35 soal &middot; TKP 45 soal<br>Nomor peserta hanya 1 sampai 10. Nomor yang sudah terdaftar dan menyelesaikan ujian tidak bisa dipakai peserta lain. Nama yang sama boleh memulai lagi dengan nomor yang sama; pengulangan setelah penilaian dihitung percobaan berikutnya (misalnya percobaan ke-3) untuk jabatan yang sama.<br><br>Website latihan mandiri, bukan situs resmi BKN. Soal contoh umum, bukan soal resmi seleksi.<br><br>Dikembangkan oleh <b>HG</b></p>
+<p class="note">SKD 110 soal &middot; 100 menit, lalu SKB 5 soal sesuai formasi terpilih<br>Soal diacak per peserta dan per sesi dari bank soal, tidak berulang dalam satu ujian dan tidak sama dengan percobaan sebelumnya selama bank soal masih cukup.<br>TWK 30 soal &middot; TIU 35 soal &middot; TKP 45 soal<br>Nomor peserta hanya 1 sampai 10. Nomor yang sudah terdaftar dan menyelesaikan ujian tidak bisa dipakai peserta lain. Nama yang sama boleh memulai lagi dengan nomor yang sama; pengulangan setelah penilaian dihitung percobaan berikutnya (misalnya percobaan ke-3) untuk jabatan yang sama.<br><br>Website latihan mandiri, bukan situs resmi BKN. Soal contoh umum, bukan soal resmi seleksi.<br><br>Dikembangkan oleh <b>HG</b></p>
 </section>
 <section id="daftarhasil" class="card">
 <h3>Hasil peserta terdaftar</h3>
@@ -190,12 +190,37 @@ function pilihSeimbang(pool,jumlah,nomor,kunciBenih){
  }
  return [...punya[nomor]].map(i=>unik[i]);
 }
-function buatPaketUjian(nomor,nama,instansi,formasi){
+function idSoal(q){return (q.jenis||'SKB')+'|'+hashBenih(kunciSoal(q)).toString(36)}
+function kunciTerpakaiLokal(nama,instansi,formasi){return 'catbkn_terpakai|'+[String(nama||'').trim().toLowerCase(),instansi,formasi].join('|')}
+function bacaTerpakaiLokal(nama,instansi,formasi){try{const v=JSON.parse(localStorage.getItem(kunciTerpakaiLokal(nama,instansi,formasi))||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function simpanTerpakaiLokal(nama,instansi,formasi,daftar){try{localStorage.setItem(kunciTerpakaiLokal(nama,instansi,formasi),JSON.stringify([...new Set(daftar)]))}catch(e){}}
+function kumpulkanTerpakai(rows,nama,instansi,formasi){
+ const hasil=new Set(bacaTerpakaiLokal(nama,instansi,formasi));
+ for(const row of rows||[]){
+  if(!namaSama(row.nama,nama)||row.instansi!==instansi||row.formasi!==formasi)continue;
+  const tambah=a=>{if(Array.isArray(a))a.forEach(x=>hasil.add(x))};
+  if(row.progres){tambah(row.progres.soal_terpakai);
+   if(Array.isArray(row.progres.soal))row.progres.soal.forEach(q=>hasil.add(idSoal(q)))}
+  for(const r of (Array.isArray(row.riwayat)?row.riwayat:[]))
+   if(r.instansi===instansi&&r.formasi===formasi)tambah(r.soal_terpakai);
+ }
+ return hasil;
+}
+function buatPaketUjian(nomor,nama,instansi,formasi,terpakai){
  let acakSesi='';
  try{const u=new Uint32Array(2);crypto.getRandomValues(u);acakSesi=u.join('-')}catch(e){acakSesi=String(Math.random())}
  const bucketSesi=Math.floor(Date.now()/3600000); // sesi = jam berjalan; sesi berikutnya set soal berganti
  const rng=rngDariBenih(hashBenih([nomor,String(nama).trim().toLowerCase(),instansi,formasi,Date.now(),acakSesi].join('|')));
- const ambil=(pool,jumlah,kunci)=>acakArray(pilihSeimbang(pool,jumlah,nomor,kunci+'|'+bucketSesi),rng);
+ const sudah=terpakai instanceof Set?terpakai:new Set(terpakai||[]);
+ const ambil=(pool,jumlah,kunci)=>{
+  // Soal yang belum pernah didapat peserta ini didahulukan, supaya tiap mulai tes
+  // soalnya tidak sama dengan percobaan sebelumnya selama bank soal masih cukup.
+  const unik=gabungUnik(pool,[]);
+  const belum=unik.filter(q=>!sudah.has(idSoal(q)));
+  if(belum.length>=jumlah)return acakArray(pilihSeimbang(belum,jumlah,nomor,kunci+'|'+bucketSesi),rng);
+  const sisa=acakArray(unik.filter(q=>sudah.has(idSoal(q))),rng).slice(0,jumlah-belum.length);
+  return acakArray(belum.concat(sisa),rng);
+ };
  const skd=[].concat(
   ambil(POOL_SKD.filter(q=>q.jenis==='TWK'),30,'SKD|TWK'),
   ambil(POOL_SKD.filter(q=>q.jenis==='TIU'),35,'SKD|TIU'),
@@ -272,7 +297,8 @@ function daftarPercobaan(rows,nama,instansi,formasi){
     skor_twk:row.skor_twk,skor_tiu:row.skor_tiu,skor_tkp:row.skor_tkp,total_skd:row.total_skd,
     skor_skb:row.skor_skb,maks_skb:row.maks_skb,benar_skb:row.benar_skb,jml_skb:row.jml_skb,
     benar_twk:row.benar_twk,benar_tiu:row.benar_tiu,lulus_ambang:row.lulus_ambang,
-    percobaan:row.percobaan||null,review:(row.progres&&Array.isArray(row.progres.review))?row.progres.review:null});
+    percobaan:row.percobaan||null,review:(row.progres&&Array.isArray(row.progres.review))?row.progres.review:null,
+    soal_terpakai:(row.progres&&Array.isArray(row.progres.soal_terpakai))?row.progres.soal_terpakai:null});
  });
  hasil.sort((a,b)=>String(a.selesai_pada||a.terdaftar_pada||'').localeCompare(String(b.selesai_pada||b.terdaftar_pada||'')));
  const unik=[],terlihat=new Set();
@@ -412,6 +438,7 @@ async function cekDanDaftar(nama,nomor,instansi,formasi){
  if(row&&!namaSama(row.nama,nama))
   return {boleh:false,hasil:row.status==='selesai'?row:null,pesan:'Nomor peserta '+nomor+' sudah terdaftar atas nama '+row.nama+'. Pakai nomor lain atau masuk dengan nama yang sama.'};
  const sebelumnya=daftarPercobaan(rows,nama,instansi,formasi);
+ const terpakai=[...kumpulkanTerpakai(rows,nama,instansi,formasi)];
  if(row){ // nama sama: boleh lanjut sebelum selesai, dan boleh memulai lagi setelah selesai
   const lanjut=row.status==='terdaftar'&&row.instansi===instansi&&row.formasi===formasi;
   const percobaan=lanjut?(row.percobaan||percobaanBerikutnya(rows,nama,instansi,formasi))
@@ -428,7 +455,7 @@ async function cekDanDaftar(nama,nomor,instansi,formasi){
     return {boleh:false,pesan:'Pilihan formasi jabatan belum berhasil tersimpan. Coba lagi.'};
   }
   const progres=lanjut?pilihProgres(row.progres,bacaProgresLokal(nomor,nama,instansi,formasi,percobaan),percobaan):null;
-  return {boleh:true,percobaan:percobaan,sebelumnya:sebelumnya,progres:progres,lanjut:!!progres};
+  return {boleh:true,percobaan:percobaan,sebelumnya:sebelumnya,progres:progres,lanjut:!!progres,terpakai:terpakai};
  }
  const percobaan=percobaanBerikutnya(rows,nama,instansi,formasi);
  const baru={nomor:nomor,nama:nama,instansi:instansi,formasi:formasi,status:'terdaftar',percobaan:percobaan};
@@ -439,7 +466,7 @@ async function cekDanDaftar(nama,nomor,instansi,formasi){
     const b2=Object.assign({},baru);delete b2.percobaan;
     r=await sb('peserta_hasil',{method:'POST',body:JSON.stringify(b2)});
    }
-   if(r.ok)return {boleh:true,percobaan:percobaan,sebelumnya:sebelumnya};
+   if(r.ok)return {boleh:true,percobaan:percobaan,sebelumnya:sebelumnya,terpakai:terpakai};
    if(r.status===409){ // balapan pendaftaran: cek ulang
     const ulang=await ambilSemuaPeserta();
     const urow=ulang.rows.find(x=>x.nomor===nomor)||null;
@@ -635,11 +662,12 @@ async function mulai(){
   idx=Math.min(Math.max(pr.idx,fase==='SKD'?0:jmlSKD),SOAL.length-1);
   jawaban=pr.jawaban||{};ragu=pr.ragu||{};sisa=pr.sisa;
  }else{
-  const paket=buatPaketUjian(nomor,n,instansi,pilihan);
+  const paket=buatPaketUjian(nomor,n,instansi,pilihan,new Set(cek.terpakai||[]));
   if(!paket.skb.length){tolakMasuk('Soal SKB untuk formasi itu belum tersedia.','formasi');return}
   if(paket.skd.length<110){tolakMasuk('Bank soal SKD belum lengkap, coba lagi.','formasi');return}
   jmlSKD=paket.skd.length;jmlSKB=paket.skb.length;SOAL=paket.skd.concat(paket.skb);
   fase='SKD';idx=0;jawaban={};ragu={};sisa=100*60;
+  simpanTerpakaiLokal(n,instansi,pilihan,(cek.terpakai||[]).concat(SOAL.map(idSoal)));
  }
  document.getElementById('pnama').textContent=n;
  document.getElementById('pnomor').textContent=nomor;
@@ -714,7 +742,7 @@ async function selesai(otomatis){
   skor_twk:s.TWK,skor_tiu:s.TIU,skor_tkp:s.TKP,total_skd:s.TWK+s.TIU+s.TKP,
   skor_skb:benarSKB*5,maks_skb:jmlSKB*5,benar_skb:benarSKB,jml_skb:jmlSKB,
   benar_twk:benar.TWK,benar_tiu:benar.TIU,lulus_ambang:lulus,percobaan:pesertaAktif?pesertaAktif.percobaan:1,
-  selesai_pada:new Date().toISOString(),progres:{review:buatReviewSalah()}};
+  selesai_pada:new Date().toISOString(),progres:{review:buatReviewSalah(),soal_terpakai:SOAL.map(idSoal)}};
  gambarInfografis(document.getElementById('infografis'),dataHasil);
  gambarReview(document.getElementById('reviewhasil'),dataHasil.progres.review);
  gambarPerkembangan(document.getElementById('perkembangan'),
