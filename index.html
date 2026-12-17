@@ -160,6 +160,7 @@ html,body{overscroll-behavior-y:none;overscroll-behavior:none}
 <section id="menupeserta" class="card" style="display:none;max-width:760px;margin:26px auto">
 <h2 style="color:#0a5c8c;margin:4px 0">Informasi Peserta</h2>
 <p class="note" id="menunama"></p>
+<h3>Ranking Live Score</h3><div id="rankinglive"><p class="note">Memuat ranking&hellip;</p></div>
 <h3>Hasil tes peserta instansi &amp; jabatan yang sama</h3>
 <div id="isidaftar"><p class="note">Memuat daftar peserta dari database&hellip;</p></div>
 <p class="note">Ketuk "Lihat infografis" pada peserta untuk melihat hasil dan grafik perkembangannya.</p>
@@ -767,7 +768,7 @@ async function mulai(){
  document.getElementById('btnlanjutujian').textContent=cek.progres?'LANJUTKAN TES':'MULAI TES';
  document.getElementById('menupeserta').style.display='block';
  window.scrollTo({top:0});
- await muatDaftarHasil();
+ await muatDaftarHasil();muatRanking();if(intvRanking)clearInterval(intvRanking);intvRanking=setInterval(()=>{if(document.getElementById('menupeserta').style.display!=='none')muatRanking()},15000);
 }
 let pendingUjian=null;
 async function lanjutUjian(){
@@ -808,6 +809,26 @@ async function lanjutUjian(){
 }
 
 
+
+let intvRanking=null;
+async function muatRanking(){
+ const w=document.getElementById('rankinglive');if(!w||!pendingUjian)return;
+ let rows=[];
+ try{const r=await sb('peserta_hasil?select=*&order=nomor.asc');if(r.ok&&Array.isArray(r.data))rows=r.data;}catch(e){}
+ const p=pendingUjian;
+ rows=rows.filter(r=>r.instansi===p.instansi&&r.formasi===p.pilihan);
+ const grup=bangunGrup(rows).filter(g=>g.terakhir);
+ grup.sort((a,b)=>((b.terakhir.total_skd||0)-(a.terakhir.total_skd||0))||((b.terakhir.tkp||0)-(a.terakhir.tkp||0)));
+ if(!grup.length){w.innerHTML='<p class="note">Belum ada peserta yang selesai tes untuk formasi ini.</p>';return;}
+ w.innerHTML=grup.map((g,i)=>{
+  const saya=g.nomor===p.nomor&&String(g.nama).trim().toLowerCase()===p.n.trim().toLowerCase();
+  const medali=i===0?'&#129351;':i===1?'&#129352;':i===2?'&#129353;':'';
+  return '<div style="display:flex;align-items:center;gap:10px;padding:9px 10px;margin:6px 0;border-radius:10px;'+(saya?'background:#dff0e2;border:2px solid #1e6b3a':'background:rgba(255,255,255,.75);border:1px solid #d7e5db')+'">'
+   +'<b style="font-size:18px;min-width:38px;text-align:center">'+(i+1)+'</b>'
+   +'<div style="flex:1;text-align:left"><b>'+esc(g.nama)+'</b>'+(saya?' <span class="lencana lulus">Saya</span>':'')+' '+medali+'<br><span class="note">No. '+g.nomor+' &middot; Percobaan ke-'+g.terakhir.percobaan+' &middot; TWK '+(g.terakhir.twk??'-')+' TIU '+(g.terakhir.tiu??'-')+' TKP '+(g.terakhir.tkp??'-')+'</span></div>'
+   +'<b style="font-size:20px;color:#14532d">'+(g.terakhir.total_skd??'-')+'</b></div>';
+ }).join('')+'<p class="note">Live score diperbarui otomatis tiap 15 detik.</p>';
+}
 function tutupHasil(){
  const sec=document.getElementById('lihatHasil');sec.style.display='none';
  const menu=document.getElementById('menupeserta');
