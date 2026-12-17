@@ -142,6 +142,7 @@ main{position:relative;z-index:1}
 <div id="isidaftar"><p class="note">Memuat daftar peserta dari database&hellip;</p></div>
 <p class="note">Ketuk "Lihat infografis" pada peserta untuk melihat hasil dan grafik perkembangannya.</p>
 <button class="btn" id="btnlanjutujian" onclick="lanjutUjian()" style="background:#0b6fa4">MULAI TES</button>
+<button class="btn" onclick="logout()" style="background:#fff;color:#a93226;border:1px solid #e6b0aa;margin-top:10px">Logout</button>
 </section>
 <section id="lihatHasil" class="card">
 <h2 id="lihatjudul">Hasil Tes</h2><p id="lihatnama"></p>
@@ -149,7 +150,7 @@ main{position:relative;z-index:1}
 <button class="btn" onclick="document.getElementById('lihatHasil').style.display='none'">TUTUP</button>
 </section>
 <section id="ujian">
-<div class="topbar"><div class="peserta">Peserta: <b id="pnama"></b><br>No. Peserta: <span id="pnomor"></span><br>Formasi: <b id="pformasi"></b><br>Percobaan: <b id="ppercobaan"></b></div><div id="timer">100:00</div></div>
+<div class="topbar"><div class="peserta">Peserta: <b id="pnama"></b><br>No. Peserta: <span id="pnomor"></span><br>Formasi: <b id="pformasi"></b><br>Percobaan: <b id="ppercobaan"></b></div><div><div id="timer">100:00</div><button onclick="logout()" style="background:#fff;color:#a93226;border:1px solid #e6b0aa;margin-top:8px;width:100%">Logout</button></div></div>
 <div id="faseinfo">Bagian SKD &middot; 110 soal</div>
 <div class="layout">
 <div class="card">
@@ -743,6 +744,14 @@ async function lanjutUjian(){
   document.getElementById('timer').textContent=m+':'+s};tampilTimer();
  intv=setInterval(()=>{sisa--;tampilTimer();if(sisa%15===0)jadwalSimpanProgres();
   if(sisa<=0)selesai(true)},1000);
+}
+
+function logout(){
+ if(intv)clearInterval(intv);
+ pendingUjian=null;pesertaAktif=null;
+ ['menupeserta','lihatHasil','ujian','hasil'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
+ document.getElementById('login').style.display='block';
+ window.scrollTo({top:0});
 }
 function buatGrid(){const g=document.getElementById('grid');g.innerHTML='';
  SOAL.forEach((q,i)=>{const b=document.createElement('button');b.textContent=i+1;
