@@ -114,6 +114,24 @@ main{position:relative;z-index:1}
 #login .login-kepala h2{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.25)}
 #lihatHasil{position:relative;z-index:2}#btntutuphasil{position:relative;z-index:3;pointer-events:auto}
 html,body{overscroll-behavior-y:none;overscroll-behavior:none}
+
+@media(max-width:640px){
+ main{padding:8px 10px 16px}
+ #login{margin:6px auto;max-width:100%}
+ .login-kepala{padding:14px 16px 12px}
+ .login-logo{width:62px;height:62px;margin-bottom:6px}
+ .login-logo img{width:62px!important;height:62px!important}
+ .login-kepala h2{font-size:20px}
+ .login-kepala p{font-size:12px}
+ .login-pil{margin-top:7px;padding:3px 10px;font-size:10px}
+ .login-isi{padding:12px 16px 14px}
+ .login-info{padding:8px 10px;font-size:12px;margin-bottom:8px}
+ #login .labelpilih{margin-top:8px;font-size:11px}
+ #login input,#login select{padding:10px 12px;font-size:14px}
+ #nomorterpakai{font-size:11px;line-height:1.5}
+ #btnmulai{padding:12px;margin-top:12px;font-size:15px}
+ #login .note{font-size:11px;margin-top:10px;line-height:1.45}
+}
 </style></head><body>
 <header><div class="logo">CAT</div><div><h1>SIMULASI CAT BKN</h1><p>Latihan Seleksi Kompetensi Dasar (SKD) CPNS</p></div></header>
 <div id="latarAnim"></div>
@@ -136,7 +154,7 @@ html,body{overscroll-behavior-y:none;overscroll-behavior:none}
 <select id="formasi" disabled><option value="">-- Pilih instansi dulu --</option></select>
 <p class="error" id="errormasuk"></p>
 <button class="btn" id="btnmulai" onclick="mulai()">&#10132; Masuk &amp; Mulai Simulasi</button>
-<p class="note">SKD 110 soal &middot; 100 menit, lalu SKB 5 soal sesuai formasi terpilih<br>Soal diacak per peserta dan per sesi dari bank soal, tidak berulang dalam satu ujian dan tidak sama dengan percobaan sebelumnya selama bank soal masih cukup.<br>TWK 30 soal &middot; TIU 35 soal &middot; TKP 45 soal<br>Nomor peserta hanya 1 sampai 10. Nomor yang sudah terdaftar dan menyelesaikan ujian tidak bisa dipakai peserta lain. Nama yang sama boleh memulai lagi dengan nomor yang sama; pengulangan setelah penilaian dihitung percobaan berikutnya (misalnya percobaan ke-3) untuk jabatan yang sama.<br><br>Website latihan mandiri, bukan situs resmi BKN. Soal contoh umum, bukan soal resmi seleksi.<br><br>Dikembangkan oleh <b>HG</b></p>
+<p class="note">SKD 110 soal &middot; 100 menit, lalu SKB 5 soal sesuai formasi. Nomor peserta 1 sampai 10, nama yang sama boleh tes lagi dengan nomor yang sama.<br>Website latihan mandiri, bukan situs resmi BKN. Dikembangkan oleh <b>HG</b></p>
 </div>
 </section>
 <section id="menupeserta" class="card" style="display:none;max-width:760px;margin:26px auto">
