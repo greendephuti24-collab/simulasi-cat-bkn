@@ -72,6 +72,13 @@ button{transition:all .18s ease}button:active{transform:scale(.97)}
 .barisdaftar button{background:#e2efe4;color:#14532d;padding:8px 14px;font-size:13px}
 #lihatHasil{display:none;max-width:640px;margin:0 auto 34px;text-align:center}
 .statusdb{font-size:13px;font-weight:bold;margin-top:12px}
+.reviewwrap{text-align:left;margin-top:8px}.reviewringkas{font-size:14px;background:#fff8e1;border:1px solid #f0d48a;border-radius:8px;padding:10px 12px;line-height:1.6}
+.reviewfilter{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.reviewfilter button{background:#e2efe4;color:#14532d;padding:7px 13px;font-size:13px}.reviewfilter button.aktif{background:#1e6b3a;color:#fff}
+.kartusalah{border:1px solid #f0b8b0;background:#fffafa;border-radius:10px;padding:14px;margin:10px 0;text-align:left}
+.kartusalah .kepala{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:bold;color:#a93226}
+.kartusalah .soalsalah{font-size:15px;line-height:1.6;margin:10px 0}
+.jawabanpeserta{background:#fdecea;border-radius:6px;padding:9px 11px;font-size:14px;line-height:1.5;margin:6px 0}
+.jawabanbenar{background:#dff0e2;border-radius:6px;padding:9px 11px;font-size:14px;line-height:1.5;margin:6px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="logo">CAT</div><div><h1>SIMULASI CAT BKN</h1><p>Latihan Seleksi Kompetensi Dasar (SKD) CPNS</p></div></header>
@@ -94,7 +101,7 @@ button{transition:all .18s ease}button:active{transform:scale(.97)}
 </section>
 <section id="lihatHasil" class="card">
 <h2 id="lihatjudul">Hasil Tes</h2><p id="lihatnama"></p>
-<div id="infografislihat"></div><h3 class="infojudul">Grafik perkembangan per percobaan</h3><div id="perkembanganlihat"></div>
+<div id="infografislihat"></div><h3 class="infojudul">Grafik perkembangan per percobaan</h3><div id="perkembanganlihat"></div><h3 class="infojudul">Jawaban yang salah</h3><div id="reviewlihat" class="reviewwrap"></div>
 <button class="btn" onclick="document.getElementById('lihatHasil').style.display='none'">TUTUP</button>
 </section>
 <section id="ujian">
@@ -124,7 +131,7 @@ Terjawab bagian ini: <b id="terjawab">0</b> dari <span id="totalsoal">110</span>
 <p class="total">Nilai total SKD<br><b id="stotal"></b> / 550</p>
 <div class="skor" style="grid-template-columns:1fr"><div>SKB &middot; <span id="hformasi"></span><b id="sSKB"></b><span id="sSKBket"></span></div></div>
 <h3 class="infojudul">Infografis hasil tes</h3>
-<div id="infografis"></div><h3 class="infojudul">Grafik perkembangan per percobaan</h3><div id="perkembangan"></div>
+<div id="infografis"></div><h3 class="infojudul">Grafik perkembangan per percobaan</h3><div id="perkembangan"></div><h3 class="infojudul">Jawaban yang salah</h3><div id="reviewhasil" class="reviewwrap"></div>
 <p class="note" id="ambang"></p>
 <p class="statusdb" id="statusdb"></p>
 <button class="btn" onclick="location.reload()">KEMBALI KE HALAMAN MASUK</button>
@@ -265,7 +272,7 @@ function daftarPercobaan(rows,nama,instansi,formasi){
     skor_twk:row.skor_twk,skor_tiu:row.skor_tiu,skor_tkp:row.skor_tkp,total_skd:row.total_skd,
     skor_skb:row.skor_skb,maks_skb:row.maks_skb,benar_skb:row.benar_skb,jml_skb:row.jml_skb,
     benar_twk:row.benar_twk,benar_tiu:row.benar_tiu,lulus_ambang:row.lulus_ambang,
-    percobaan:row.percobaan||null});
+    percobaan:row.percobaan||null,review:(row.progres&&Array.isArray(row.progres.review))?row.progres.review:null});
  });
  hasil.sort((a,b)=>String(a.selesai_pada||a.terdaftar_pada||'').localeCompare(String(b.selesai_pada||b.terdaftar_pada||'')));
  const unik=[],terlihat=new Set();
@@ -325,7 +332,8 @@ function payloadMulaiLagi(row,instansi,formasi,percobaan,percobaanArsip){
   riwayat.push({percobaan:percobaanArsip||row.percobaan||null,terdaftar_pada:row.terdaftar_pada||null,selesai_pada:row.selesai_pada||null,
    instansi:row.instansi,formasi:row.formasi,skor_twk:row.skor_twk,skor_tiu:row.skor_tiu,
    skor_tkp:row.skor_tkp,total_skd:row.total_skd,skor_skb:row.skor_skb,maks_skb:row.maks_skb,
-   benar_skb:row.benar_skb,jml_skb:row.jml_skb,lulus_ambang:row.lulus_ambang});
+   benar_skb:row.benar_skb,jml_skb:row.jml_skb,lulus_ambang:row.lulus_ambang,
+    review:(row.progres&&Array.isArray(row.progres.review))?row.progres.review:null});
   Object.assign(p,{status:'terdaftar',progres:null,skor_twk:null,skor_tiu:null,skor_tkp:null,total_skd:null,
    skor_skb:null,maks_skb:null,benar_skb:null,jml_skb:null,benar_twk:null,benar_tiu:null,
    lulus_ambang:null,terdaftar_pada:new Date().toISOString(),selesai_pada:null,riwayat:riwayat});
@@ -366,9 +374,9 @@ function pilihProgres(db,lokal,percobaan){
  const a=progresValid(db,percobaan)?db:null,b=progresValid(lokal,percobaan)?lokal:null;
  if(a&&b)return String(b.diperbarui||'')>String(a.diperbarui||'')?b:a;
  return a||b;}
-let progresDbGagal=false,timerSimpanProgres=null;
+let progresDbGagal=false,timerSimpanProgres=null,ujianSelesai=false;
 function buatProgres(){
- if(!pesertaAktif||!SOAL.length)return null;
+ if(ujianSelesai||!pesertaAktif||!SOAL.length)return null;
  return {v:1,percobaan:pesertaAktif.percobaan,fase:fase,idx:idx,jawaban:jawaban,ragu:ragu,
   sisa:sisa,jmlSKD:jmlSKD,jmlSKB:jmlSKB,soal:SOAL,diperbarui:new Date().toISOString()};}
 async function simpanProgres(){
@@ -501,6 +509,57 @@ function bangunGrup(rows){
  });
  return daftarGrup;
 }
+
+// ===== Review jawaban salah: ditampilkan ke pengisi tes dan disimpan =====
+// Disimpan di kolom progres peserta_hasil sebagai {review:[...]} setelah selesai,
+// lalu ikut diarsipkan ke riwayat saat peserta memulai percobaan berikutnya.
+let reviewAktif=[],filterReviewAktif='SEMUA',elReviewAktif=null;
+function escHtml(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function buatReviewSalah(){
+ const review=[];
+ SOAL.forEach((q,i)=>{
+  const j=jawaban[i]||null;
+  const skorTKP=q.jenis==='TKP'?(j&&q.bobot?(q.bobot[j]||0):0):null;
+  const salah=q.jenis==='TKP'?(skorTKP<5):(j!==q.kunci);
+  if(!salah)return;
+  review.push({no:i<jmlSKD?(i+1):(i-jmlSKD+1),bagian:q.jenis,soal:q.soal,
+   jawaban:j,jawaban_teks:j?q.opsi[j]:null,benar:q.kunci,benar_teks:q.opsi[q.kunci],
+   skor:skorTKP,kosong:!j});
+ });
+ return review;
+}
+function gambarReview(el,review){
+ elReviewAktif=el;reviewAktif=Array.isArray(review)?review:[];filterReviewAktif='SEMUA';
+ if(!reviewAktif.length){el.innerHTML='<p class="note">Belum ada data jawaban salah tersimpan untuk percobaan ini. Jawaban salah mulai tersimpan pada tes yang diselesaikan setelah fitur ini aktif.</p>';return}
+ const hitung=b=>reviewAktif.filter(r=>r.bagian===b).length;
+ const tombol=['SEMUA','TWK','TIU','TKP','SKB'].map(b=>
+  '<button class="'+(b==='SEMUA'?'aktif':'')+'" onclick="saringReview(\''+b+'\',this)">'+(b==='SEMUA'?'Semua':b)+'</button>').join('');
+ el.innerHTML='<div class="reviewringkas">Total <b>'+reviewAktif.length+' soal</b> salah / belum maksimal'
+  +' &middot; TWK '+hitung('TWK')+' &middot; TIU '+hitung('TIU')
+  +' &middot; TKP '+hitung('TKP')+' (skor belum 5) &middot; SKB '+hitung('SKB')+'</div>'
+  +'<div class="reviewfilter">'+tombol+'</div><div class="isireview"></div>';
+ isiReview();
+}
+function saringReview(b,btn){
+ filterReviewAktif=b;
+ if(elReviewAktif)[...elReviewAktif.querySelectorAll('.reviewfilter button')].forEach(x=>x.classList.toggle('aktif',x===btn));
+ isiReview();
+}
+function isiReview(){
+ if(!elReviewAktif)return;
+ const daftar=reviewAktif.filter(r=>filterReviewAktif==='SEMUA'||r.bagian===filterReviewAktif);
+ const wadah=elReviewAktif.querySelector('.isireview');if(!wadah)return;
+ if(!daftar.length){wadah.innerHTML='<p class="note">Tidak ada jawaban salah pada bagian ini. Bagus!</p>';return}
+ wadah.innerHTML=daftar.map(r=>{
+  const label=r.bagian==='TKP'?'Skor belum maksimal':'Jawaban salah';
+  const jawab=r.kosong?'Tidak dijawab':(r.jawaban+'. '+escHtml(r.jawaban_teks));
+  const skor=r.bagian==='TKP'?' &middot; skor '+r.skor+' dari 5':'';
+  return '<div class="kartusalah"><div class="kepala"><span>'+escHtml(r.bagian)+' No. '+r.no+'</span><span>'+label+skor+'</span></div>'
+   +'<p class="soalsalah">'+escHtml(r.soal)+'</p>'
+   +'<div class="jawabanpeserta"><b>Jawaban kamu:</b> '+jawab+'</div>'
+   +'<div class="jawabanbenar"><b>Jawaban benar:</b> '+r.benar+'. '+escHtml(r.benar_teks)+'</div></div>';
+ }).join('');
+}
 function lihatHasilGrup(i){
  const g=daftarGrup[i];
  if(!g||!g.terakhir)return;
@@ -510,6 +569,7 @@ function lihatHasilGrup(i){
   +(d.selesai_pada?'<br><span class="note">Selesai '+new Date(d.selesai_pada).toLocaleString('id-ID')+'</span>':'');
  gambarInfografis(document.getElementById('infografislihat'),d);
  gambarPerkembangan(document.getElementById('perkembanganlihat'),g.percobaanSelesai);
+ gambarReview(document.getElementById('reviewlihat'),d.review);
  const sec=document.getElementById('lihatHasil');sec.style.display='block';
  sec.scrollIntoView({behavior:'smooth'});
 }
@@ -633,7 +693,7 @@ async function selesai(otomatis){
  }
  const terjawabSKB=Object.keys(jawaban).filter(i=>i>=jmlSKD).length;
  if(!otomatis&&!confirm('Selesai ujian? Bagian SKB terjawab '+terjawabSKB+' dari '+jmlSKB+' soal.'))return;
- clearInterval(intv);
+ clearInterval(intv);ujianSelesai=true;
  let s={TWK:0,TIU:0,TKP:0},benar={TWK:0,TIU:0},benarSKB=0;
  SOAL.forEach((q,i)=>{const j=jawaban[i];if(!j)return;
   if(q.jenis==='SKB'){if(j===q.kunci)benarSKB++}
@@ -654,8 +714,9 @@ async function selesai(otomatis){
   skor_twk:s.TWK,skor_tiu:s.TIU,skor_tkp:s.TKP,total_skd:s.TWK+s.TIU+s.TKP,
   skor_skb:benarSKB*5,maks_skb:jmlSKB*5,benar_skb:benarSKB,jml_skb:jmlSKB,
   benar_twk:benar.TWK,benar_tiu:benar.TIU,lulus_ambang:lulus,percobaan:pesertaAktif?pesertaAktif.percobaan:1,
-  selesai_pada:new Date().toISOString(),progres:null};
+  selesai_pada:new Date().toISOString(),progres:{review:buatReviewSalah()}};
  gambarInfografis(document.getElementById('infografis'),dataHasil);
+ gambarReview(document.getElementById('reviewhasil'),dataHasil.progres.review);
  gambarPerkembangan(document.getElementById('perkembangan'),
   (pesertaAktif&&pesertaAktif.sebelumnya?pesertaAktif.sebelumnya:[]).concat([dataHasil]));
  const elStatus=document.getElementById('statusdb');
