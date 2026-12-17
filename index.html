@@ -120,10 +120,6 @@ header{display:none}
 <p class="note">SKD 110 soal &middot; 100 menit, lalu SKB 5 soal sesuai formasi terpilih<br>Soal diacak per peserta dan per sesi dari bank soal, tidak berulang dalam satu ujian dan tidak sama dengan percobaan sebelumnya selama bank soal masih cukup.<br>TWK 30 soal &middot; TIU 35 soal &middot; TKP 45 soal<br>Nomor peserta hanya 1 sampai 10. Nomor yang sudah terdaftar dan menyelesaikan ujian tidak bisa dipakai peserta lain. Nama yang sama boleh memulai lagi dengan nomor yang sama; pengulangan setelah penilaian dihitung percobaan berikutnya (misalnya percobaan ke-3) untuk jabatan yang sama.<br><br>Website latihan mandiri, bukan situs resmi BKN. Soal contoh umum, bukan soal resmi seleksi.<br><br>Dikembangkan oleh <b>HG</b></p>
 </div>
 </section>
-<section id="daftarhasil" class="card">
-<h3>Hasil peserta terdaftar</h3>
-<div id="isidaftar"><p class="note">Memuat daftar peserta dari database&hellip;</p></div>
-</section>
 <section id="lihatHasil" class="card">
 <h2 id="lihatjudul">Hasil Tes</h2><p id="lihatnama"></p>
 <div id="infografislihat"></div><h3 class="infojudul">Grafik perkembangan per percobaan</h3><div id="perkembanganlihat"></div><h3 class="infojudul">Jawaban yang salah</h3><div id="reviewlihat" class="reviewwrap"></div>
@@ -632,7 +628,7 @@ function lihatHasilPeserta(nomor){
  if(i>=0)lihatHasilGrup(i);
 }
 async function muatDaftarHasil(){
- const wadah=document.getElementById('isidaftar');
+ const wadah=document.getElementById('isidaftar');if(!wadah){try{const r=await sb('peserta_hasil?select=*&order=nomor.asc');if(r.ok&&Array.isArray(r.data))daftarPeserta=r.data;}catch(e){}return;}
  let rows=null;
  try{
   const r=await sb('peserta_hasil?select=*&order=nomor.asc');
@@ -704,7 +700,7 @@ async function mulai(){
   ?'Bagian SKD \u00b7 110 soal \u00b7 Percobaan ke-'+pesertaAktif.percobaan+(pr?' \u00b7 dilanjutkan dari posisi terakhir':'')
   :'Bagian SKB \u00b7 '+formasiTerpilih.formasi+' ('+formasiTerpilih.kementerian+') \u00b7 '+jmlSKB+' soal \u00b7 Percobaan ke-'+pesertaAktif.percobaan+' \u00b7 dilanjutkan dari posisi terakhir';
  if(fase==='SKB')document.getElementById('btnselesai').textContent='SELESAI UJIAN';
- document.getElementById('login').style.display='none';document.getElementById('daftarhasil').style.display='none';document.getElementById('lihatHasil').style.display='none';
+ document.getElementById('login').style.display='none';(document.getElementById('daftarhasil')||{}).style&&(document.getElementById('daftarhasil').style.display='none');document.getElementById('lihatHasil').style.display='none';
  document.getElementById('ujian').style.display='block';
  buatGrid();tampil();simpanProgres();
  const tampilTimer=()=>{const m=String(Math.floor(Math.max(sisa,0)/60)).padStart(2,'0'),s=String(Math.max(sisa,0)%60).padStart(2,'0');
