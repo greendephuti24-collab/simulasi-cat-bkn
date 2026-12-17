@@ -112,6 +112,7 @@ main{position:relative;z-index:1}
 #login input,#login select{background:rgba(255,255,255,.85)}
 #menupeserta,#lihatHasil{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.6)}
 #login .login-kepala h2{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+#lihatHasil{position:relative;z-index:2}#btntutuphasil{position:relative;z-index:3;pointer-events:auto}
 </style></head><body>
 <header><div class="logo">CAT</div><div><h1>SIMULASI CAT BKN</h1><p>Latihan Seleksi Kompetensi Dasar (SKD) CPNS</p></div></header>
 <div id="latarAnim"></div>
@@ -147,7 +148,7 @@ main{position:relative;z-index:1}
 <section id="lihatHasil" class="card">
 <h2 id="lihatjudul">Hasil Tes</h2><p id="lihatnama"></p>
 <div id="infografislihat"></div><h3 class="infojudul">Grafik perkembangan per percobaan</h3><div id="perkembanganlihat"></div><h3 class="infojudul">Jawaban yang salah</h3><div id="reviewlihat" class="reviewwrap"></div>
-<button class="btn" onclick="document.getElementById('lihatHasil').style.display='none'">TUTUP</button>
+<button class="btn" id="btntutuphasil" onclick="tutupHasil()">TUTUP</button>
 </section>
 <section id="ujian">
 <div class="topbar"><div class="peserta">Peserta: <b id="pnama"></b><br>No. Peserta: <span id="pnomor"></span><br>Formasi: <b id="pformasi"></b><br>Percobaan: <b id="ppercobaan"></b></div><div><div id="timer">100:00</div><button onclick="logout()" style="background:#fff;color:#a93226;border:1px solid #e6b0aa;margin-top:8px;width:100%">Logout</button></div></div>
@@ -757,6 +758,13 @@ async function lanjutUjian(){
   if(sisa<=0)selesai(true)},1000);
 }
 
+
+function tutupHasil(){
+ const sec=document.getElementById('lihatHasil');sec.style.display='none';
+ const menu=document.getElementById('menupeserta');
+ if(menu&&menu.style.display!=='none')menu.scrollIntoView({behavior:'smooth'});
+ else window.scrollTo({top:0,behavior:'smooth'});
+}
 function logout(){
  if(intv)clearInterval(intv);
  pendingUjian=null;pesertaAktif=null;
