@@ -828,7 +828,7 @@ const bola=warna.map((c,i)=>{const e=document.createElement('i');const u=180+i*7
 const logo=document.querySelector('.login-logo');
 function gerak(t){bola.forEach(b=>{b.e.style.transform='translate('+(Math.sin(t*b.s+b.x)*b.a)+'px,'+(Math.cos(t*b.s*1.3+b.y)*b.a)+'px)'});
  if(logo&&document.getElementById('login').style.display!=='none')
-  logo.style.transform='translateY('+(Math.sin(t*.0016)*5)+'px)';
+  logo.style.transform='rotate('+((t*.06)%360)+'deg)';
  requestAnimationFrame(gerak)}
 requestAnimationFrame(gerak)})();
 </script></body></html>
