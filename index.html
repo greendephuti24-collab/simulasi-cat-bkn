@@ -359,7 +359,8 @@ function payloadMulaiLagi(row,instansi,formasi,percobaan,percobaanArsip){
    instansi:row.instansi,formasi:row.formasi,skor_twk:row.skor_twk,skor_tiu:row.skor_tiu,
    skor_tkp:row.skor_tkp,total_skd:row.total_skd,skor_skb:row.skor_skb,maks_skb:row.maks_skb,
    benar_skb:row.benar_skb,jml_skb:row.jml_skb,lulus_ambang:row.lulus_ambang,
-    review:(row.progres&&Array.isArray(row.progres.review))?row.progres.review:null});
+    review:(row.progres&&Array.isArray(row.progres.review))?row.progres.review:null,
+   soal_terpakai:(row.progres&&Array.isArray(row.progres.soal_terpakai))?row.progres.soal_terpakai:null});
   Object.assign(p,{status:'terdaftar',progres:null,skor_twk:null,skor_tiu:null,skor_tkp:null,total_skd:null,
    skor_skb:null,maks_skb:null,benar_skb:null,jml_skb:null,benar_twk:null,benar_tiu:null,
    lulus_ambang:null,terdaftar_pada:new Date().toISOString(),selesai_pada:null,riwayat:riwayat});
@@ -404,7 +405,8 @@ let progresDbGagal=false,timerSimpanProgres=null,ujianSelesai=false;
 function buatProgres(){
  if(ujianSelesai||!pesertaAktif||!SOAL.length)return null;
  return {v:1,percobaan:pesertaAktif.percobaan,fase:fase,idx:idx,jawaban:jawaban,ragu:ragu,
-  sisa:sisa,jmlSKD:jmlSKD,jmlSKB:jmlSKB,soal:SOAL,diperbarui:new Date().toISOString()};}
+  sisa:sisa,jmlSKD:jmlSKD,jmlSKB:jmlSKB,soal:SOAL,diperbarui:new Date().toISOString(),
+  soal_terpakai:[...new Set((pesertaAktif.terpakai||[]).concat(SOAL.map(idSoal)))]};}
 async function simpanProgres(){
  const pr=buatProgres();if(!pr)return;
  try{localStorage.setItem(kunciProgresLokal(pesertaAktif.nomor,pesertaAktif.nama,
@@ -476,13 +478,13 @@ async function cekDanDaftar(nama,nomor,instansi,formasi){
      if(!await simpanMulaiLagi('db',urow,nomor,instansi,formasi,percobaan,null))
       return {boleh:false,pesan:'Pilihan formasi jabatan belum berhasil tersimpan. Coba lagi.'};
     }
-    return {boleh:true,percobaan:percobaan,sebelumnya:sebelumnya};
+    return {boleh:true,percobaan:percobaan,sebelumnya:sebelumnya,terpakai:terpakai};
    }
   }catch(e){}
   modeLokal=true;
  }
  const o=bacaLokal();o[nomor]=baru;tulisLokal(o);
- return {boleh:true,percobaan:percobaan,sebelumnya:sebelumnya};
+ return {boleh:true,percobaan:percobaan,sebelumnya:sebelumnya,terpakai:terpakai};
 }
 async function simpanHasil(data){
  if(!modeLokal){
@@ -653,7 +655,7 @@ async function mulai(){
   tolakMasuk(cek.pesan,'nomor');
   if(cek.hasil){daftarPeserta=[cek.hasil];lihatHasilPeserta(cek.hasil.nomor);}
   muatDaftarHasil();return}
- pesertaAktif={nomor:nomor,nama:n,instansi:instansi,formasi:pilihan,percobaan:cek.percobaan||1,sebelumnya:cek.sebelumnya||[]};
+ pesertaAktif={nomor:nomor,nama:n,instansi:instansi,formasi:pilihan,percobaan:cek.percobaan||1,sebelumnya:cek.sebelumnya||[],terpakai:cek.terpakai||[]};
  await muatSemua();
  formasiTerpilih={kementerian:instansi,formasi:pilihan};
  const pr=cek.progres;
@@ -742,7 +744,8 @@ async function selesai(otomatis){
   skor_twk:s.TWK,skor_tiu:s.TIU,skor_tkp:s.TKP,total_skd:s.TWK+s.TIU+s.TKP,
   skor_skb:benarSKB*5,maks_skb:jmlSKB*5,benar_skb:benarSKB,jml_skb:jmlSKB,
   benar_twk:benar.TWK,benar_tiu:benar.TIU,lulus_ambang:lulus,percobaan:pesertaAktif?pesertaAktif.percobaan:1,
-  selesai_pada:new Date().toISOString(),progres:{review:buatReviewSalah(),soal_terpakai:SOAL.map(idSoal)}};
+  selesai_pada:new Date().toISOString(),progres:{review:buatReviewSalah(),
+   soal_terpakai:[...new Set(((pesertaAktif&&pesertaAktif.terpakai)||[]).concat(SOAL.map(idSoal)))]}};
  gambarInfografis(document.getElementById('infografis'),dataHasil);
  gambarReview(document.getElementById('reviewhasil'),dataHasil.progres.review);
  gambarPerkembangan(document.getElementById('perkembangan'),
