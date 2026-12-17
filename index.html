@@ -120,6 +120,14 @@ header{display:none}
 <p class="note">SKD 110 soal &middot; 100 menit, lalu SKB 5 soal sesuai formasi terpilih<br>Soal diacak per peserta dan per sesi dari bank soal, tidak berulang dalam satu ujian dan tidak sama dengan percobaan sebelumnya selama bank soal masih cukup.<br>TWK 30 soal &middot; TIU 35 soal &middot; TKP 45 soal<br>Nomor peserta hanya 1 sampai 10. Nomor yang sudah terdaftar dan menyelesaikan ujian tidak bisa dipakai peserta lain. Nama yang sama boleh memulai lagi dengan nomor yang sama; pengulangan setelah penilaian dihitung percobaan berikutnya (misalnya percobaan ke-3) untuk jabatan yang sama.<br><br>Website latihan mandiri, bukan situs resmi BKN. Soal contoh umum, bukan soal resmi seleksi.<br><br>Dikembangkan oleh <b>HG</b></p>
 </div>
 </section>
+<section id="menupeserta" class="card" style="display:none;max-width:760px;margin:26px auto">
+<h2 style="color:#0a5c8c;margin:4px 0">Informasi Peserta</h2>
+<p class="note" id="menunama"></p>
+<h3>Hasil peserta yang telah melakukan tes</h3>
+<div id="isidaftar"><p class="note">Memuat daftar peserta dari database&hellip;</p></div>
+<p class="note">Ketuk "Lihat infografis" pada peserta untuk melihat hasil dan grafik perkembangannya.</p>
+<button class="btn" id="btnlanjutujian" onclick="lanjutUjian()" style="background:#0b6fa4">MULAI TES</button>
+</section>
 <section id="lihatHasil" class="card">
 <h2 id="lihatjudul">Hasil Tes</h2><p id="lihatnama"></p>
 <div id="infografislihat"></div><h3 class="infojudul">Grafik perkembangan per percobaan</h3><div id="perkembanganlihat"></div><h3 class="infojudul">Jawaban yang salah</h3><div id="reviewlihat" class="reviewwrap"></div>
@@ -676,6 +684,19 @@ async function mulai(){
   tolakMasuk(cek.pesan,'nomor');
   if(cek.hasil){daftarPeserta=[cek.hasil];lihatHasilPeserta(cek.hasil.nomor);}
   muatDaftarHasil();return}
+ pendingUjian={n:n,nomor:nomor,instansi:instansi,pilihan:pilihan,cek:cek};
+ document.getElementById('login').style.display='none';
+ document.getElementById('menunama').innerHTML='Masuk sebagai <b>'+esc(n)+'</b> &middot; Nomor '+nomor+' &middot; '+esc(pilihan)+' ('+esc(instansi)+') &middot; Percobaan ke-'+(cek.percobaan||1)+(cek.progres?' &middot; tes sebelumnya belum selesai, akan dilanjutkan dari posisi terakhir':'');
+ document.getElementById('btnlanjutujian').textContent=cek.progres?'LANJUTKAN TES':'MULAI TES';
+ document.getElementById('menupeserta').style.display='block';
+ window.scrollTo({top:0});
+ await muatDaftarHasil();
+}
+let pendingUjian=null;
+async function lanjutUjian(){
+ if(!pendingUjian)return;
+ const {n,nomor,instansi,pilihan,cek}=pendingUjian;
+ const btn=document.getElementById('btnlanjutujian');btn.disabled=true;btn.textContent='MENYIAPKAN SOAL...';
  pesertaAktif={nomor:nomor,nama:n,instansi:instansi,formasi:pilihan,percobaan:cek.percobaan||1,sebelumnya:cek.sebelumnya||[],terpakai:cek.terpakai||[]};
  await muatSemua();
  formasiTerpilih={kementerian:instansi,formasi:pilihan};
@@ -686,8 +707,8 @@ async function mulai(){
   jawaban=pr.jawaban||{};ragu=pr.ragu||{};sisa=pr.sisa;
  }else{
   const paket=buatPaketUjian(nomor,n,instansi,pilihan,new Set(cek.terpakai||[]));
-  if(!paket.skb.length){tolakMasuk('Soal SKB untuk formasi itu belum tersedia.','formasi');return}
-  if(paket.skd.length<110){tolakMasuk('Bank soal SKD belum lengkap, coba lagi.','formasi');return}
+  if(!paket.skb.length){btn.disabled=false;btn.textContent='MULAI TES';alert('Soal SKB untuk formasi itu belum tersedia.');return}
+  if(paket.skd.length<110){btn.disabled=false;btn.textContent='MULAI TES';alert('Bank soal SKD belum lengkap, coba lagi.');return}
   jmlSKD=paket.skd.length;jmlSKB=paket.skb.length;SOAL=paket.skd.concat(paket.skb);
   fase='SKD';idx=0;jawaban={};ragu={};sisa=100*60;
   simpanTerpakaiLokal(n,instansi,pilihan,(cek.terpakai||[]).concat(SOAL.map(idSoal)));
@@ -700,7 +721,7 @@ async function mulai(){
   ?'Bagian SKD \u00b7 110 soal \u00b7 Percobaan ke-'+pesertaAktif.percobaan+(pr?' \u00b7 dilanjutkan dari posisi terakhir':'')
   :'Bagian SKB \u00b7 '+formasiTerpilih.formasi+' ('+formasiTerpilih.kementerian+') \u00b7 '+jmlSKB+' soal \u00b7 Percobaan ke-'+pesertaAktif.percobaan+' \u00b7 dilanjutkan dari posisi terakhir';
  if(fase==='SKB')document.getElementById('btnselesai').textContent='SELESAI UJIAN';
- document.getElementById('login').style.display='none';(document.getElementById('daftarhasil')||{}).style&&(document.getElementById('daftarhasil').style.display='none');document.getElementById('lihatHasil').style.display='none';
+ document.getElementById('login').style.display='none';document.getElementById('menupeserta').style.display='none';document.getElementById('lihatHasil').style.display='none';
  document.getElementById('ujian').style.display='block';
  buatGrid();tampil();simpanProgres();
  const tampilTimer=()=>{const m=String(Math.floor(Math.max(sisa,0)/60)).padStart(2,'0'),s=String(Math.max(sisa,0)%60).padStart(2,'0');
