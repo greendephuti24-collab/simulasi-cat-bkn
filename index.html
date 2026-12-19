@@ -404,9 +404,17 @@ function gambarPerkembangan(el,daftar){
  requestAnimationFrame(()=>{el.querySelectorAll('.isian').forEach(b=>b.style.width=b.dataset.lebar+'%')});
 }
 async function sb(path,opsi){
- const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,Object.assign({headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json',Prefer:'return=representation'}},opsi||{}));
- let data=null;try{data=await r.json()}catch(e){}
- return {ok:r.ok,status:r.status,data:data};
+ let galat=null;
+ for(let coba=0;coba<3;coba++){
+  try{
+   const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,Object.assign({headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json',Prefer:'return=representation'}},opsi||{}));
+   let data=null;try{data=await r.json()}catch(e){}
+   if(r.ok||r.status<500)return {ok:r.ok,status:r.status,data:data};
+   galat=new Error('HTTP '+r.status);
+  }catch(e){galat=e;}
+  await new Promise(res=>setTimeout(res,800*(coba+1)));
+ }
+ throw galat||new Error('koneksi gagal');
 }
 function bacaLokal(){try{return JSON.parse(localStorage.getItem('catbkn_peserta')||'{}')}catch(e){return{}}}
 function tulisLokal(o){try{localStorage.setItem('catbkn_peserta',JSON.stringify(o))}catch(e){}}
@@ -697,7 +705,7 @@ async function muatDaftarHasil(){
  }
  if(!rows.length){
   wadah.innerHTML='<p class="note">Belum ada hasil tes untuk peserta ini.'
-   +(modeLokal?' Database peserta belum siap (jalankan peserta-hasil.sql di SQL Editor Supabase), sementara data tersimpan di perangkat ini.':'')
+   +(modeLokal?' Koneksi ke database peserta sedang terputus, sementara data tersimpan di perangkat ini. Periksa koneksi internet lalu muat ulang halaman.':'')
    +'</p>';return;
  }
  // satu baris per nama+jabatan yang sama; jabatan berbeda baris terpisah
@@ -707,7 +715,7 @@ async function muatDaftarHasil(){
     ?'<span class="lencana netral">Percobaan ke-'+g.percobaanAktif+' &middot; terdaftar, belum selesai</span>'
     :'<span class="lencana '+(g.terakhir.lulus_ambang?'lulus':'tidak')+'">Selesai percobaan ke-'+g.terakhir.percobaan+' &middot; SKD '+(g.terakhir.total_skd!=null?g.terakhir.total_skd:'-')+'/550'+(g.terakhir.lulus_ambang?' &middot; lulus ambang':'')+'</span>')
   +'</div>'+(g.terakhir?'<button onclick="lihatHasilGrup('+i+')">Lihat infografis</button>':'')+'</div>').join('')
-  +(modeLokal?'<p class="note">Database peserta belum siap (jalankan peserta-hasil.sql di SQL Editor Supabase), sementara data tersimpan di perangkat ini.</p>':'');
+  +(modeLokal?'<p class="note">Koneksi ke database peserta sedang terputus, sementara data tersimpan di perangkat ini. Periksa koneksi internet lalu muat ulang halaman.</p>':'');
 }
 
 let nomorTerpakaiMap={};
