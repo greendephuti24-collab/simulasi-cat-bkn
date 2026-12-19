@@ -244,17 +244,17 @@ function acakOpsi(q,rng){
  return Object.assign({},q,{opsi:opsi,kunci:kunci,bobot:bobot});
 }
 function pilihSeimbang(pool,jumlah,nomor,kunciBenih){
- // Koordinasi antar nomor 1-10 dalam sesi (bucket jam) yang sama: tiap soal dipakai
+ // Koordinasi antar nomor 1-15 dalam sesi (bucket jam) yang sama: tiap soal dipakai
  // sesedikit dan semerata mungkin oleh peserta lain, tanpa pengulangan dalam satu ujian.
  const unik=gabungUnik(pool,[]);
  if(jumlah>=unik.length)return unik.slice();
  const rng=rngDariBenih(hashBenih(kunciBenih));
- const hitung=Array(11).fill(0),punya=Array.from({length:11},()=>new Set());
+ const MAKS_NOMOR=15;nomor=Math.min(Math.max(nomor||1,1),MAKS_NOMOR);const hitung=Array(MAKS_NOMOR+1).fill(0),punya=Array.from({length:MAKS_NOMOR+1},()=>new Set());
  let putaran=0;
  while(hitung.some((c,i)=>i>=1&&c<jumlah)&&putaran++<50){
   for(const idx of acakArray(unik.map((_,i)=>i),rng)){
    let kandidat=[];
-   for(let n=1;n<=10;n++)if(hitung[n]<jumlah&&!punya[n].has(idx))kandidat.push(n);
+   for(let n=1;n<=MAKS_NOMOR;n++)if(hitung[n]<jumlah&&!punya[n].has(idx))kandidat.push(n);
    if(!kandidat.length)continue;
    const min=Math.min(...kandidat.map(n=>hitung[n]));
    kandidat=kandidat.filter(n=>hitung[n]===min);
@@ -783,6 +783,9 @@ async function mulai(){
 let pendingUjian=null;
 async function lanjutUjian(){
  if(!pendingUjian)return;
+ try{await lanjutUjianInti()}catch(e){const b=document.getElementById('btnlanjutujian');b.disabled=false;b.textContent='MULAI TES';alert('Gagal menyiapkan soal: '+(e&&e.message?e.message:e)+'. Ketuk MULAI TES lagi.')}
+}
+async function lanjutUjianInti(){
  const {n,nomor,instansi,pilihan,cek}=pendingUjian;
  const btn=document.getElementById('btnlanjutujian');btn.disabled=true;btn.textContent='MENYIAPKAN SOAL...';
  pesertaAktif={nomor:nomor,nama:n,instansi:instansi,formasi:pilihan,percobaan:cek.percobaan||1,sebelumnya:cek.sebelumnya||[],terpakai:cek.terpakai||[]};
